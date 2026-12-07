@@ -322,7 +322,7 @@ const getInfoIcon = (name: string) => {
 }
 
 const marqueeText = <>
-  Organized by the <strong>Department of Computer Science and Engineering</strong>, <strong>KG Reddy College of Engineering and Technology</strong>. Led by the <strong>Cybersecurity &amp; Ethical Hacking Club</strong>, in association with <strong>Blockchain Club</strong> and <strong>CSI Student Chapter</strong>.
+An Initiative by the <strong>Department of Computer Science and Engineering</strong>. Organized by the <strong>Cybersecurity &amp; Ethical Hacking Club</strong> in collaboration with <strong>Blockchain Club</strong> and <strong>CSI Student Chapter</strong>.
 </>
 
 interface ProblemStatement {
