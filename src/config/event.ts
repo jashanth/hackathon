@@ -1,16 +1,16 @@
 // Provisional clock time only; organizers must confirm before publishing as official.
 const commencementTime = '10:00:00+05:30'
-const startDate = `2027-02-19T${commencementTime}`
+const startDate = `2027-03-12T${commencementTime}`
 const endDate = new Date(Date.parse(startDate) + 36 * 60 * 60 * 1000).toISOString()
 const formatEventDay = (date: string) => new Date(date).toLocaleDateString('en-GB', {
   day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata',
 })
 
 export const event = {
-  name: "KGRCET's HACKATHON 2027",
+  name: 'DEVCON 2027',
   tagline: 'A 36-HOUR NATIONAL LEVEL HACKATHON',
   subheading: "Where India's brightest engineers, designers, and innovators build next-generation solutions in a 36-hour sprint.",
-  shortName: 'KGRCET HACK 2027',
+  shortName: 'DEVCON 2027',
   edition: 'National Edition 2027',
   institution: 'KG Reddy College of Engineering and Technology',
   institutionShort: 'KGRCET',
@@ -25,7 +25,7 @@ export const event = {
   endDate,
   startTimeConfirmed: false,
   registrationDeadline: 'To be announced',
-  dateDisplay: 'FEBRUARY 19-20, 2027',
+  dateDisplay: 'MARCH 12-13, 2027',
   registrationUrl: '/register',
   registrationStatus: 'Team drafts open; official submissions are not yet open',
   participantTarget: '300+ Elite Builders',
@@ -111,7 +111,7 @@ export const prizes = [
     badge: 'AWARDS',
     highlight: true,
     perks: [
-      'The provisional pool for KGRCET’s Hackathon 2027.',
+      'The provisional pool for DEVCON 2027.',
       'Final categories and distribution will be announced by the organizers.',
     ],
   },
@@ -133,7 +133,7 @@ export const prizes = [
     badge: 'UPDATES',
     highlight: false,
     perks: [
-      'Prize information will be published through official KGRCET Hackathon channels.',
+      'Prize information will be published through official DEVCON 2027 channels.',
       'No prize distribution is confirmed until that announcement.',
     ],
   },

@@ -107,12 +107,12 @@ export type InvitationTemplate = {
 
 const DEFAULT_INVITATION_BODY = `Respected {RecipientName},
 
-On behalf of the Department of Computer Science and Engineering at KG Reddy College of Engineering & Technology (KGRCET), Hyderabad, we cordially invite your students to participate in **KGRCET's Hackathon 2027**, a 36-hour national-level hackathon organized by our Cybersecurity & Ethical Hacking Club (CSEH Club), in association with the Blockchain Club and CSI Student Chapter.
+On behalf of the Department of Computer Science and Engineering at KG Reddy College of Engineering & Technology (KGRCET), Hyderabad, we cordially invite your students to participate in **DEVCON 2027**, a 36-hour national-level hackathon organized by our Cybersecurity & Ethical Hacking Club (CSEH Club), in association with the Blockchain Club and CSI Student Chapter.
 
 We are bringing together 700+ student developers and innovators from across the country to solve real-world industry problems. We would greatly appreciate your support in sharing this opportunity with your students.
 
 Event Overview:
-• Dates: February 19–20, 2027 (36 Hours)
+• Dates: March 12–13, 2027 (36 Hours)
 • Venue: KGRCET Campus, Moinabad, Hyderabad
 • Team Size: 2–5 Students
 • Prize Pool: ₹2,00,000 (Provisional)
@@ -134,10 +134,10 @@ Hyderabad, Telangana, India
 
 If you'd rather not hear from us, reply STOP and we won't write again.`
 
-const DEFAULT_EXTERNAL_INVITATION_BODY = `KG Reddy College of Engineering & Technology (KGRCET), Hyderabad, is pleased to invite your institution to participate in **KGRCET's Hackathon 2027**, a 36-hour national-level hackathon organized by our Cybersecurity & Ethical Hacking Club (CSEH Club), in association with the Blockchain Club and CSI Student Chapter. We welcome students from your institution to be part of this event and showcase their innovation, technical skills, and problem-solving abilities. We are bringing together 700+ student developers and innovators from across the country to solve real-world industry problems. We would greatly appreciate your support in sharing this opportunity with your students.
+const DEFAULT_EXTERNAL_INVITATION_BODY = `KG Reddy College of Engineering & Technology (KGRCET), Hyderabad, is pleased to invite your institution to participate in **DEVCON 2027**, a 36-hour national-level hackathon organized by our Cybersecurity & Ethical Hacking Club (CSEH Club), in association with the Blockchain Club and CSI Student Chapter. We welcome students from your institution to be part of this event and showcase their innovation, technical skills, and problem-solving abilities. We are bringing together 700+ student developers and innovators from across the country to solve real-world industry problems. We would greatly appreciate your support in sharing this opportunity with your students.
 
 Event Overview:
-• Dates: February 19–20, 2027 (36 Hours)
+• Dates: March 12–13, 2027 (36 Hours)
 • Venue: KGRCET Campus, Moinabad, Hyderabad
 • Team Size: 2–5 Students
 • Prize Pool: ₹2,00,000 (Provisional)
@@ -159,14 +159,14 @@ Hyderabad, Telangana, India
 
 If you'd rather not hear from us, reply STOP and we won't write again.`
 
-const DEFAULT_CUSTOM_INVITATION_BODY = `On behalf of the Department of Computer Science and Engineering at KG Reddy College of Engineering & Technology (KGRCET), Hyderabad, we cordially invite you to be a part of **KGRCET's Hackathon 2027**, a 36-hour national-level hackathon organized by our Cybersecurity & Ethical Hacking Club (CSEH Club), in association with the Blockchain Club and CSI Student Chapter.
+const DEFAULT_CUSTOM_INVITATION_BODY = `On behalf of the Department of Computer Science and Engineering at KG Reddy College of Engineering & Technology (KGRCET), Hyderabad, we cordially invite you to be a part of **DEVCON 2027**, a 36-hour national-level hackathon organized by our Cybersecurity & Ethical Hacking Club (CSEH Club), in association with the Blockchain Club and CSI Student Chapter.
 
 Your presence would be a great honour and would add immense value to this event as we bring together innovative minds to collaborate, build, and solve real-world challenges.
 
 We are bringing together 700+ student developers and innovators from across the country to solve real-world industry problems. We would greatly appreciate your support in sharing this opportunity with your students.
 
 Event Overview:
-• Dates: February 19–20, 2027 (36 Hours)
+• Dates: March 12–13, 2027 (36 Hours)
 • Venue: KGRCET Campus, Moinabad, Hyderabad
 • Team Size: 2–5 Students
 • Prize Pool: ₹2,00,000 (Provisional)
@@ -229,28 +229,28 @@ const defaultInvitationTemplates: Record<string, InvitationTemplate> = {
     id: 'internal',
     name: 'Internal College Invitation',
     category: 'Internal College',
-    subject: 'KGRCET Hackathon 2027',
+    subject: 'DEVCON 2027',
     message: DEFAULT_INVITATION_BODY,
   },
   external: {
     id: 'external',
     name: 'External College Invitation',
     category: 'External College',
-    subject: 'KGRCET Hackathon 2027',
+    subject: 'DEVCON 2027',
     message: DEFAULT_EXTERNAL_INVITATION_BODY,
   },
   sponsor: {
     id: 'sponsor',
     name: 'Sponsor Invitation',
     category: 'Sponsor',
-    subject: 'KGRCET Hackathon 2027',
+    subject: 'DEVCON 2027',
     message: DEFAULT_INVITATION_BODY,
   },
   custom: {
     id: 'custom',
     name: 'Custom (Principal / Director / Others)',
     category: 'Custom',
-    subject: 'KGRCET Hackathon 2027',
+    subject: 'DEVCON 2027',
     message: DEFAULT_CUSTOM_INVITATION_BODY,
   },
 }
@@ -1021,7 +1021,7 @@ function Dashboard({ session, onSignOut, onUnauthorized }: { session: Session; o
             : ''
     )
     setFormCategory((tpl?.category as InvitationCategory) || 'Internal College')
-    setFormSubject(tpl?.subject || 'KGRCET Hackathon 2027')
+    setFormSubject(tpl?.subject || 'DEVCON 2027')
     const resolvedMsg = (tpl?.message || '').replace(/\{YourName\}/g, session?.name || 'Sai Vaibhav')
     setFormMessage(resolvedMsg)
     setFormAllowDuplicate(false)
@@ -1440,7 +1440,7 @@ function Dashboard({ session, onSignOut, onUnauthorized }: { session: Session; o
 
       <header className="admin-identity">
         <div>
-          <div className="section-pill"><Sparkles size={12} /> ORGANIZER CONSOLE // KGRCET HACKATHON 2027</div>
+          <div className="section-pill"><Sparkles size={12} /> ORGANIZER CONSOLE // DEVCON 2027</div>
           <h1>Organizer <span>Console</span></h1>
           <p>{session.name} <span aria-hidden="true">•</span> {session.email}</p>
         </div>
@@ -2628,7 +2628,7 @@ function Dashboard({ session, onSignOut, onUnauthorized }: { session: Session; o
               Formatted as a personal 1-to-1 letter: Title Case recipient name, zero marketing table structures, and a single official portal link.
             </div>
             <div style={{ marginTop: '4px', fontSize: '11.5px', color: 'var(--ink-soft)' }}>
-              Subject: <strong>KGRCET Hackathon 2027</strong> · Dates: <strong>Feb 19–20, 2027</strong> · Scale: <strong>700+ student innovators</strong>
+              Subject: <strong>DEVCON 2027</strong> · Dates: <strong>Mar 12–13, 2027</strong> · Scale: <strong>700+ student innovators</strong>
             </div>
           </div>
 

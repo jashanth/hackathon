@@ -29,7 +29,7 @@ function makeMockMailer(options = {}) {
   const sent = []
   return {
     sent,
-    from: '"KGRCET Hackathon" <no-reply@cybersec-kgrcet.com>',
+    from: '"DEVCON 2027" <no-reply@cybersec-kgrcet.com>',
     isConfigured: true,
     sendMail: async (mailOptions) => {
       if (options.failEmails && options.failEmails.includes(mailOptions.to)) {
@@ -86,10 +86,10 @@ test('createSmtpTransport detects configuration and handles port 587 STARTTLS co
     SMTP_USER: 'brevo-login-user',
     SMTP_PASS: 'brevo-smtp-key-12345',
     SMTP_FROM_EMAIL: 'no-reply@cybersec-kgrcet.com',
-    SMTP_FROM_NAME: 'KGRCET Hackathon 2027',
+    SMTP_FROM_NAME: 'DEVCON 2027',
   })
   assert.equal(configured.isConfigured, true)
-  assert.match(configured.from, /KGRCET Hackathon 2027/)
+  assert.match(configured.from, /DEVCON 2027/)
   assert.match(configured.from, /no-reply@cybersec-kgrcet.com/)
 })
 
@@ -117,7 +117,7 @@ test('renderMemberConfirmationEmail generates personalized branding for leader a
   assert.match(leadMail.html, /Greetings, Jashanth Lead/)
   assert.match(leadMail.html, /TEAM LEADER/)
   assert.match(leadMail.html, /REG-1122334455667788/)
-  assert.match(leadMail.html, /KGRCET(?:'|&#39;)s HACKATHON 2027/)
+  assert.match(leadMail.html, /DEVCON <span[^>]*>2027<\/span>/)
   assert.match(leadMail.html, /CYBERSECURITY &amp; ETHICAL HACKING CLUB/i)
   assert.match(leadMail.text, /Jashanth Lead/)
 
@@ -162,8 +162,8 @@ test('renderInvitationEmail generates personal letter bypassing promotions tab',
     senderName: 'Sai Vaibhav',
   })
 
-  // Subject line checks: must be 'KGRCET Hackathon 2027', no ALL CAPS
-  assert.equal(email.subject, 'KGRCET Hackathon 2027')
+  // Subject line checks: must be 'DEVCON 2027', no ALL CAPS Hackathon
+  assert.equal(email.subject, 'DEVCON 2027')
   assert.doesNotMatch(email.subject, /HACKATHON/)
   assert.doesNotMatch(email.subject, /—/)
   assert.doesNotMatch(email.subject, /Invitation:/)
@@ -176,13 +176,13 @@ test('renderInvitationEmail generates personal letter bypassing promotions tab',
 
   // Body content: Department, Clubs, Scales, Overviews
   assert.match(email.html, /Department of Computer Science and Engineering at KG Reddy College of Engineering &amp; Technology \(KGRCET\)/)
-  assert.match(email.html, /we cordially invite your students to participate in <strong style="color: #ffffff;">KGRCET(?:'|&#39;)s Hackathon 2027<\/strong>, a 36-hour national-level hackathon organized by our Cybersecurity &amp; Ethical Hacking Club \(CSEH Club\)/)
+  assert.match(email.html, /we cordially invite your students to participate in <strong style="color: #ffffff;">DEVCON 2027<\/strong>, a 36-hour national-level hackathon organized by our Cybersecurity &amp; Ethical Hacking Club \(CSEH Club\)/)
   assert.match(email.html, /700\+ student developers and innovators/)
   assert.match(email.html, /sharing this opportunity with your students/)
 
   // Challenge Domains & Event Overview structured inside the HTML theme
   assert.match(email.html, /✦ EVENT OVERVIEW/i)
-  assert.match(email.html, /February 19–20, 2027 \(36 Hours\)/)
+  assert.match(email.html, /March 12–13, 2027 \(36 Hours\)/)
   assert.match(email.html, /KGRCET Campus, Moinabad, Hyderabad/)
   assert.match(email.html, /2–5 Students/)
   assert.match(email.html, /₹2,00,000 \(Provisional\)/)
@@ -224,7 +224,7 @@ test('renderInvitationEmail generates personal letter bypassing promotions tab',
     recipientName: 'Dr. Director',
     templateKey: 'custom',
   })
-  assert.equal(customRender.subject, 'KGRCET Hackathon 2027')
+  assert.equal(customRender.subject, 'DEVCON 2027')
   assert.match(customRender.text, /Respected Dr\. Director,/)
   assert.match(customRender.text, /Your presence would be a great honour and would add immense value/)
   assert.match(customRender.html, /Cybersecurity &amp; Ethical Hacking Club \(CSEH\)/)

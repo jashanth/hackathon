@@ -277,7 +277,7 @@ function Threshold() {
           <span>Are You Ready To Make<em>Something</em> Matter?</span>
         </ThresholdCaption>
         <ThresholdCaption progress={scrollYProgress} input={[0.82, 0.9, 1]} opacity={[0, 1, 1]} className="threshold-arrival">
-          <small>KGRCET's Hackathon 2027</small>
+          <small>DEVCON 2027</small>
           <span>Welcome to the <em>World Of Possibilities.</em></span>
         </ThresholdCaption>
       </div>
@@ -457,7 +457,7 @@ function App() {
           ================================================================= */}
       <header className="site-header" data-scrolled={scrolled} data-subpage={isSubpage}>
         <div className="container header-inner">
-          <a href={isSubpage ? '/' : '#top'} className="brand-link" aria-label="KG Reddy College of Engineering and Technology - KGRCET Hackathon 2027">
+          <a href={isSubpage ? '/' : '#top'} className="brand-link" aria-label="KG Reddy College of Engineering and Technology - DEVCON 2027">
             <span className="brand-plaque">
               <img
                 className="brand-college-logo"
@@ -467,7 +467,7 @@ function App() {
             </span>
             <div className="brand-titles">
               <span className="brand-name">
-                KGRCET <span className="brand-year">HACKATHON 2027</span>
+                KGRCET <span className="brand-year">DEVCON 2027</span>
               </span>
               <span className="brand-sub">36-HOUR NATIONAL HACKATHON</span>
             </div>
@@ -593,7 +593,7 @@ function App() {
             {/* Main Grand Landing Titles */}
             <h1 className="hero-title-main">
               <motion.span className="hero-title-line" {...heroLine(0.1)}>KGRCET'S</motion.span>
-              <motion.span className="hero-title-gradient" {...heroLine(0.22)}>HACKATHON</motion.span>
+              <motion.span className="hero-title-gradient" {...heroLine(0.22)}>DEVCON</motion.span>
               <motion.span className="hero-title-year" {...heroLine(0.34)}>2027</motion.span>
             </h1>
 
@@ -678,7 +678,7 @@ function App() {
             <SectionHeader
               icon={<Sparkles size={12} />}
               tone="gold"
-              pill="WHY KGRCET HACKATHON 2027"
+              pill="WHY DEVCON 2027"
               title={<>Build something real in <span>36 hours.</span></>}
             >
               Work with your team, solve a challenge, and turn your ideas into a working project. Explore different areas of technology, and build amazing projects with students from across the country.
@@ -826,7 +826,7 @@ function App() {
               title={<>Event <span>Timeline</span></>}
               centered
             >
-              The official schedule for KGRCET’s 36-hour national hackathon across Day 1 and Day 2.
+              The official schedule for DEVCON 2027, KGRCET’s 36-hour national hackathon across Day 1 and Day 2.
             </SectionHeader>
 
             <Timeline />
@@ -904,7 +904,7 @@ function App() {
             <SectionHeader
               icon={<Users size={12} />}
               pill="STEERING COMMITTEE"
-              title={<>The Leadership <span>Behind KGRCET 2027</span></>}
+              title={<>The Leadership <span>Behind DEVCON 2027</span></>}
             >
               Organized under the patronage of KG Reddy College of Engineering &amp; Technology in
               collaboration with the student leaders of Cybersecurity &amp; Ethical Hacking Club.
@@ -985,7 +985,7 @@ function App() {
             <div className="footer-grid">
               <div className="footer-col footer-col-brand">
                 <div className="footer-brand-title">
-                  KGRCET <span className="footer-brand-year">2027</span>
+                  DEVCON <span className="footer-brand-year">2027</span>
                 </div>
                 <p className="footer-tagline">
                   A 36-hour national level hackathon at KG Reddy College of Engineering &amp; Technology, Hyderabad.

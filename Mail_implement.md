@@ -1,6 +1,6 @@
 # Automated Registration Confirmation Emails — Brevo SMTP
 
-This document details the production-ready automated transactional email system implemented for **KGRCET's HACKATHON 2027**.
+This document details the production-ready automated transactional email system implemented for **DEVCON 2027**.
 
 When an administrator verifies a team registration in the Organizer Console by setting its status from **Pending** to **Valid**, the backend compiles individual personalized HTML confirmation emails for the **team leader and every registered team member**, dispatching them through **Brevo SMTP** via a persistent transactional outbox.
 
@@ -50,7 +50,7 @@ SMTP_PORT=587
 SMTP_USER=your-brevo-smtp-login
 SMTP_PASS=your-brevo-smtp-key
 SMTP_FROM_EMAIL=no-reply@cybersec-kgrcet.com
-SMTP_FROM_NAME=KGRCET Hackathon
+SMTP_FROM_NAME=DEVCON 2027
 ```
 
 ### Security & TLS Specifications:
@@ -143,12 +143,12 @@ The Admin Portal table ([`src/Admin.tsx`](file:///C:/Users/JASHANTH/Desktop/2k27
 ## 6. Email Template Specifications
 
 Each team member receives an individual personalized email containing:
-- **Branding**: KGRCET's HACKATHON 2027, 36-Hour National Level Hackathon banner and Cybersecurity & Ethical Hacking Club branding.
+- **Branding**: DEVCON 2027, 36-Hour National Level Hackathon banner and Cybersecurity & Ethical Hacking Club branding.
 - **Personalized Salutation**: "Hello, [Recipient Name]!" with clear indication of their role (Team Leader vs Team Member).
 - **Status Confirmation**: Prominent green badge confirming verified status.
 - **Registration Data**: Registration ID (`REG-XXXX`), Team Name, and Total Amount Paid.
 - **Full Team Roster**: Lists the leader and all team members.
-- **Event Logistics**: Dates (February 19–20, 2027), Duration (36 Hours Non-Stop Sprint), Theme, Venue address, and Queries contact email (`cseh@kgrcet.edu.in`).
+- **Event Logistics**: Dates (March 12–13, 2027), Duration (36 Hours Non-Stop Sprint), Theme, Venue address, and Queries contact email (`cseh@kgrcet.edu.in`).
 - **Check-in Instructions**: Reminders to bring College ID cards, Registration ID, and build essentials (laptops, chargers).
 - **Plain-Text Alternative**: Generated in parallel for email clients with HTML disabled.
 
@@ -218,7 +218,7 @@ SMTP_PORT=587
 SMTP_USER=your-brevo-smtp-login
 SMTP_PASS=your-brevo-smtp-key
 SMTP_FROM_EMAIL=no-reply@cybersec-kgrcet.com
-SMTP_FROM_NAME=KGRCET Hackathon
+SMTP_FROM_NAME=DEVCON 2027
 ```
 Save and exit (`Ctrl+O`, `Enter`, `Ctrl+X`).
 

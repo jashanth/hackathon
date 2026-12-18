@@ -2,7 +2,7 @@
 export const payment = {
   payeeAddress: 'jashanthlina@ybl',
   payeeName: 'Gonipati Jashanth',
-  note: 'KGRCET Hackathon 2027',
+  note: 'DEVCON 2027',
 } as const
 
 /** A UPI link with the amount set, so the payer's app opens with it filled in. */

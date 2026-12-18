@@ -1,5 +1,13 @@
-# KGRCET Hackathon 2027
-A full-stack national hackathon registration and organizer portal built with a raw `node:http` backend, Node's built-in `node:sqlite` (`DatabaseSync`), and a React/Vite frontend.
+# DEVCON 2027
+Official website, registration portal, and organizer console for **DEVCON 2027** — a 36-hour national-level hackathon organized by the Department of Computer Science & Engineering and the Cybersecurity & Ethical Hacking Club (CSEH) at KG Reddy College of Engineering & Technology (KGRCET), Hyderabad.
+
+Built with a raw `node:http` backend, Node's built-in `node:sqlite` (`DatabaseSync`), and a React/Vite frontend.
+
+## Event Overview
+- **Event Name**: DEVCON 2027
+- **Dates**: March 12–13, 2027 (36 Hours, starting 10:00 AM IST)
+- **Venue**: KG Reddy College of Engineering & Technology (KGRCET), Moinabad, Hyderabad
+- **Contact**: `cseh@kgrcet.edu.in`
 
 ---
 
@@ -71,7 +79,7 @@ SMTP_PORT=587
 SMTP_USER=your-smtp-login
 SMTP_PASS=your-smtp-key
 SMTP_FROM_EMAIL=no-reply@cybersec-kgrcet.com
-SMTP_FROM_NAME=KGRCET Hackathon
+SMTP_FROM_NAME=DEVCON 2027
 ```
 *Note: In local development, if SMTP credentials are omitted, the server runs in safe dry-run simulation mode.*
 
@@ -237,7 +245,7 @@ All admin login attempts are recorded in SQLite table `admin_audit_log` (`timest
 | `SMTP_USER` | SMTP username | Confidential login |
 | `SMTP_PASS` | SMTP password / key | Confidential secret |
 | `SMTP_FROM_EMAIL` | Verified sender email address | `no-reply@cybersec-kgrcet.com` |
-| `SMTP_FROM_NAME` | Sender display name | `KGRCET Hackathon` |
+| `SMTP_FROM_NAME` | Sender display name | `DEVCON 2027` |
 
 ---
 
@@ -282,7 +290,7 @@ SMTP_PORT=587
 SMTP_USER=your-brevo-smtp-user
 SMTP_PASS=your-brevo-smtp-key
 SMTP_FROM_EMAIL=no-reply@cybersec-kgrcet.com
-SMTP_FROM_NAME=KGRCET Hackathon
+SMTP_FROM_NAME=DEVCON 2027
 ```
 
 ### 4. Build Frontend Assets
