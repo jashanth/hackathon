@@ -46,7 +46,7 @@ export const navigation = [
 
 export const keyStats = [
   { value: '2,00,000', unit: 'INR', label: 'Provisional Prize Pool', desc: 'Final award details to be announced' },
-  { value: '36', unit: 'HOURS', label: 'Continuous Building', desc: 'A focused, live build window' },
+  { value: '2', unit: 'DAYS', label: 'Each Day from 9:00 AM to 7:00 PM', desc: 'A focused, live build window' },
   { value: '700+', unit: 'BUILDERS', label: 'National Participants', desc: 'A national student community' },
   { value: '5', unit: 'TRACKS', label: 'Challenge Fields', desc: 'Core problem domains' },
 ]
