@@ -469,7 +469,7 @@ function App() {
               <span className="brand-name">
                 KGRCET <span className="brand-year">DEVCON 2027</span>
               </span>
-              <span className="brand-sub">36-HOUR NATIONAL HACKATHON</span>
+              <span className="brand-sub">NATIONAL HACKATHON</span>
             </div>
           </a>
 
@@ -602,7 +602,7 @@ function App() {
                 {/* Refined Hackathon Tagline with Balanced Stars */}
                 <div className="hero-subtitle-tagline">
                   <span className="hero-star" aria-hidden="true">✦</span>
-                  <span>A 36-HOUR NATIONAL LEVEL HACKATHON</span>
+                  <span>A NATIONAL LEVEL HACKATHON</span>
                   <span className="hero-star" aria-hidden="true">✦</span>
                 </div>
 
@@ -679,7 +679,7 @@ function App() {
               icon={<Sparkles size={12} />}
               tone="gold"
               pill="WHY DEVCON 2027"
-              title={<>Build something real in <span>36 hours.</span></>}
+              title={<>Build something real in <span>Each Day from 9:00 AM to 7:00 PM.</span></>}
             >
               Work with your team, solve a challenge, and turn your ideas into a working project. Explore different areas of technology, and build amazing projects with students from across the country.
             </SectionHeader>
@@ -688,7 +688,7 @@ function App() {
               <Reveal className="about-text-col">
                 <h3>Made for people who love to build great things.</h3>
                 <p>
-                  At <strong>KG Reddy College of Engineering &amp; Technology</strong>,  we bring students together for 36 hours of coding, teamwork, and problem-solving. It's a chance to learn, share ideas, and build projects that solve real-world problems.
+                  At <strong>KG Reddy College of Engineering &amp; Technology</strong>,  we bring students together for coding, teamwork, and problem-solving. It's a chance to learn, share ideas, and build projects that solve real-world problems.
                 </p>
                 <p>
                   An initiative by the Department of Computer Science and Engineering,<br>
@@ -741,7 +741,7 @@ function App() {
                   <div className="crucible-ring-middle" />
                   <div className="crucible-ring-inner" />
                   <div className="crucible-center">
-                    <b>36 HOURS</b>
+                    <b>Each Day from 9:00 AM to 7:00 PM</b>
                     <span>SPRINT</span>
                   </div>
                 </div>
@@ -826,7 +826,7 @@ function App() {
               title={<>Event <span>Timeline</span></>}
               centered
             >
-              The official schedule for DEVCON 2027, KGRCET’s 36-hour national hackathon across Day 1 and Day 2.
+              The official schedule for DEVCON 2027, KGRCET’s national hackathon across Day 1 and Day 2.
             </SectionHeader>
 
             <Timeline />
@@ -988,7 +988,7 @@ function App() {
                   DEVCON <span className="footer-brand-year">2027</span>
                 </div>
                 <p className="footer-tagline">
-                  A 36-hour national level hackathon at KG Reddy College of Engineering &amp; Technology, Hyderabad.
+                  A national level hackathon at KG Reddy College of Engineering &amp; Technology, Hyderabad.
                 </p>
               </div>
 

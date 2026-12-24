@@ -143,12 +143,12 @@ The Admin Portal table ([`src/Admin.tsx`](file:///C:/Users/JASHANTH/Desktop/2k27
 ## 6. Email Template Specifications
 
 Each team member receives an individual personalized email containing:
-- **Branding**: DEVCON 2027, 36-Hour National Level Hackathon banner and Cybersecurity & Ethical Hacking Club branding.
+- **Branding**: DEVCON 2027, National Level Hackathon banner and Cybersecurity & Ethical Hacking Club branding.
 - **Personalized Salutation**: "Hello, [Recipient Name]!" with clear indication of their role (Team Leader vs Team Member).
 - **Status Confirmation**: Prominent green badge confirming verified status.
 - **Registration Data**: Registration ID (`REG-XXXX`), Team Name, and Total Amount Paid.
 - **Full Team Roster**: Lists the leader and all team members.
-- **Event Logistics**: Dates (March 12–13, 2027), Duration (36 Hours Non-Stop Sprint), Theme, Venue address, and Queries contact email (`cseh@kgrcet.edu.in`).
+- **Event Logistics**: Dates (March 12–13, 2027), Duration , Theme, Venue address, and Queries contact email (`cseh@kgrcet.edu.in`).
 - **Check-in Instructions**: Reminders to bring College ID cards, Registration ID, and build essentials (laptops, chargers).
 - **Plain-Text Alternative**: Generated in parallel for email clients with HTML disabled.
 

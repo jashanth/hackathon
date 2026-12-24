@@ -53,9 +53,9 @@ function escapeHtml(str) {
  */
 export const EVENT_DETAILS = {
   name: 'DEVCON 2027',
-  tagline: '36-HOUR NATIONAL LEVEL HACKATHON',
+  tagline: 'NATIONAL LEVEL HACKATHON',
   dates: 'March 12–13, 2027',
-  duration: '36 Hours Non-Stop Sprint',
+  duration: 'Each Day from 9:00 AM to 7:00 PM',
   theme: 'Autonomous AI, Cybersecurity & Breakthrough Systems',
   venue: 'KG Reddy College of Engineering & Technology, Beside Moinabad Police Station, Chilkur, Moinabad, Hyderabad, Telangana - 501504',
   organizer: 'Cybersecurity & Ethical Hacking Club (CSEH)',
@@ -487,12 +487,12 @@ export function getInvitationSender({
  */
 export const INVITATION_BODY = `Respected {RecipientName},
 
-On behalf of the Department of Computer Science and Engineering at KG Reddy College of Engineering & Technology (KGRCET), Hyderabad, we cordially invite your students to participate in **DEVCON 2027**, a 36-hour national-level hackathon organized by our Cybersecurity & Ethical Hacking Club (CSEH Club), in association with the Blockchain Club and CSI Student Chapter.
+On behalf of the Department of Computer Science and Engineering at KG Reddy College of Engineering & Technology (KGRCET), Hyderabad, we cordially invite your students to participate in **DEVCON 2027**, a  national-level hackathon organized by our Cybersecurity & Ethical Hacking Club (CSEH Club), in association with the Blockchain Club and CSI Student Chapter.
 
 We are bringing together 700+ student developers and innovators from across the country to solve real-world industry problems. We would greatly appreciate your support in sharing this opportunity with your students.
 
 Event Overview:
-• Dates: March 12–13, 2027 (36 Hours)
+• Dates: March 12–13, 2027 
 • Venue: KGRCET Campus, Moinabad, Hyderabad
 • Team Size: 2–5 Students
 • Prize Pool: ₹2,00,000 (Provisional)
@@ -517,10 +517,10 @@ If you'd rather not hear from us, reply STOP and we won't write again.`
 /**
  * External college invitation message copy.
  */
-export const EXTERNAL_INVITATION_BODY = `KG Reddy College of Engineering & Technology (KGRCET), Hyderabad, is pleased to invite your institution to participate in **DEVCON 2027**, a 36-hour national-level hackathon organized by our Cybersecurity & Ethical Hacking Club (CSEH Club), in association with the Blockchain Club and CSI Student Chapter. We welcome students from your institution to be part of this event and showcase their innovation, technical skills, and problem-solving abilities. We are bringing together 700+ student developers and innovators from across the country to solve real-world industry problems. We would greatly appreciate your support in sharing this opportunity with your students.
+export const EXTERNAL_INVITATION_BODY = `KG Reddy College of Engineering & Technology (KGRCET), Hyderabad, is pleased to invite your institution to participate in **DEVCON 2027**, a  national-level hackathon organized by our Cybersecurity & Ethical Hacking Club (CSEH Club), in association with the Blockchain Club and CSI Student Chapter. We welcome students from your institution to be part of this event and showcase their innovation, technical skills, and problem-solving abilities. We are bringing together 700+ student developers and innovators from across the country to solve real-world industry problems. We would greatly appreciate your support in sharing this opportunity with your students.
 
 Event Overview:
-• Dates: March 12–13, 2027 (36 Hours)
+• Dates: March 12–13, 2027 
 • Venue: KGRCET Campus, Moinabad, Hyderabad
 • Team Size: 2–5 Students
 • Prize Pool: ₹2,00,000 (Provisional)
@@ -545,14 +545,14 @@ If you'd rather not hear from us, reply STOP and we won't write again.`
 /**
  * Custom / Dignitary (Principal / Director / Others) invitation message copy.
  */
-export const CUSTOM_INVITATION_BODY = `On behalf of the Department of Computer Science and Engineering at KG Reddy College of Engineering & Technology (KGRCET), Hyderabad, we cordially invite you to be a part of **DEVCON 2027**, a 36-hour national-level hackathon organized by our Cybersecurity & Ethical Hacking Club (CSEH Club), in association with the Blockchain Club and CSI Student Chapter.
+export const CUSTOM_INVITATION_BODY = `On behalf of the Department of Computer Science and Engineering at KG Reddy College of Engineering & Technology (KGRCET), Hyderabad, we cordially invite you to be a part of **DEVCON 2027**, a  national-level hackathon organized by our Cybersecurity & Ethical Hacking Club (CSEH Club), in association with the Blockchain Club and CSI Student Chapter.
 
 Your presence would be a great honour and would add immense value to this event as we bring together innovative minds to collaborate, build, and solve real-world challenges.
 
 We are bringing together 700+ student developers and innovators from across the country to solve real-world industry problems. We would greatly appreciate your support in sharing this opportunity with your students.
 
 Event Overview:
-• Dates: March 12–13, 2027 (36 Hours)
+• Dates: March 12–13, 2027 
 • Venue: KGRCET Campus, Moinabad, Hyderabad
 • Team Size: 2–5 Students
 • Prize Pool: ₹2,00,000 (Provisional)
@@ -828,7 +828,7 @@ function renderInvitationHtmlTheme({ subject, paragraphs, formattedRecipient, ef
 
               <!-- Tagline (Mono Spaced) -->
               <p style="margin: 10px 0 0 0; font-family: 'Geist Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11px; font-weight: 400; color: #c2b9ab; letter-spacing: 2.4px; text-transform: uppercase;">
-                ${escapeHtml(event.tagline || '36-HOUR NATIONAL LEVEL HACKATHON')}
+                ${escapeHtml(event.tagline || ' NATIONAL LEVEL HACKATHON')}
               </p>
 
             </td>
@@ -981,7 +981,7 @@ export function renderInvitationEmail({
   // 4. Ensure key facts (dates, venue, team size, tracks) if missing
   if (!hasTracks) {
     paragraphs.push(
-      `Event Overview:\n• Dates: March 12–13, 2027 (36 Hours)\n• Venue: KGRCET Campus, Moinabad, Hyderabad\n• Team Size: 2–5 Students\n• Prize Pool: ₹2,00,000 (Provisional)`
+      `Event Overview:\n• Dates: March 12–13, 2027 (Each Day from 9:00 AM to 7:00 PM)\n• Venue: KGRCET Campus, Moinabad, Hyderabad\n• Team Size: 2–5 Students\n• Prize Pool: ₹2,00,000 (Provisional)`
     )
     paragraphs.push(
       `Challenge Domains:\n1. Generative AI & LLM Applications\n2. Cybersecurity & Digital Forensics\n3. FinTech & Blockchain\n4. HealthTech & Mental Well-being\n5. Open Innovation`

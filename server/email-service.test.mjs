@@ -176,13 +176,13 @@ test('renderInvitationEmail generates personal letter bypassing promotions tab',
 
   // Body content: Department, Clubs, Scales, Overviews
   assert.match(email.html, /Department of Computer Science and Engineering at KG Reddy College of Engineering &amp; Technology \(KGRCET\)/)
-  assert.match(email.html, /we cordially invite your students to participate in <strong style="color: #ffffff;">DEVCON 2027<\/strong>, a 36-hour national-level hackathon organized by our Cybersecurity &amp; Ethical Hacking Club \(CSEH Club\)/)
+  assert.match(email.html, /we cordially invite your students to participate in <strong style="color: #ffffff;">DEVCON 2027<\/strong>, a  national-level hackathon organized by our Cybersecurity &amp; Ethical Hacking Club \(CSEH Club\)/)
   assert.match(email.html, /700\+ student developers and innovators/)
   assert.match(email.html, /sharing this opportunity with your students/)
 
   // Challenge Domains & Event Overview structured inside the HTML theme
   assert.match(email.html, /✦ EVENT OVERVIEW/i)
-  assert.match(email.html, /March 12–13, 2027 \(36 Hours\)/)
+  assert.match(email.html, /March 12–13, 2027 \(Each Day from 9:00 AM to 7:00 PM\)/)
   assert.match(email.html, /KGRCET Campus, Moinabad, Hyderabad/)
   assert.match(email.html, /2–5 Students/)
   assert.match(email.html, /₹2,00,000 \(Provisional\)/)

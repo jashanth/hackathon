@@ -8,8 +8,8 @@ const formatEventDay = (date: string) => new Date(date).toLocaleDateString('en-G
 
 export const event = {
   name: 'DEVCON 2027',
-  tagline: 'A 36-HOUR NATIONAL LEVEL HACKATHON',
-  subheading: "Where India's brightest engineers, designers, and innovators build next-generation solutions in a 36-hour sprint.",
+  tagline: 'A  NATIONAL LEVEL HACKATHON',
+  subheading: "Where India's brightest engineers, designers, and innovators build next-generation solutions in a sprint.",
   shortName: 'DEVCON 2027',
   edition: 'National Edition 2027',
   institution: 'KG Reddy College of Engineering and Technology',
@@ -18,7 +18,7 @@ export const event = {
   organizerShort: 'CSEH Club',
   location: 'Hyderabad, Telangana, India',
   venue: 'KG Reddy College of Engineering & Technology, Beside Moinabad Police Station, Chilkur Village, Moinabad Mandal, Ranga Reddy District, Hyderabad, Telangana - 501504',
-  duration: '36 Hours',
+  duration: 'Each Day from 9:00 AM to 7:00 PM',
   durationSubtitle: 'Non-Stop Collaborative Build',
   theme: 'Autonomous AI, Cybersecurity & Breakthrough Systems',
   startDate,
@@ -170,7 +170,7 @@ export const timelineMilestones: TimelineMilestone[] = [
     date: formatEventDay(event.startDate),
     title: 'The Grand Start',
     accent: 'violet',
-    description: 'Reporting, registration verification, challenge release, and the beginning of the 36-hour hackathon.',
+    description: 'Reporting, registration verification, challenge release, and the beginning of the hackathon.',
   },
   {
     id: 'grand-finale',
@@ -191,7 +191,7 @@ export interface EventInfoItem {
 export const eventInfoDetails: EventInfoItem[] = [
   {
     title: 'Event Duration',
-    value: '36 Continuous Hours',
+    value: 'Each Day from 9:00 AM to 7:00 PM',
     detail: 'Non-stop collaborative build marathon from Day 1 kick-off through Day 2 final submission.',
     icon: 'clock',
   },
@@ -222,7 +222,7 @@ export const eventInfoDetails: EventInfoItem[] = [
   {
     title: 'Event Close',
     value: formatEventDay(event.endDate),
-    detail: 'Final submissions, judging, and prize distribution conclude the 36-hour programme.',
+    detail: 'Final submissions, judging, and prize distribution conclude the hackathon.',
     icon: 'award',
   },
 ]
