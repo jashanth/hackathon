@@ -11,6 +11,10 @@ import { SingularityPoster } from './templates/SingularityPoster'
 import { HorizonPoster } from './templates/HorizonPoster'
 import { SignatureSaturnPoster } from './templates/SignatureSaturnPoster'
 import { PaperPortalPoster } from './templates/PaperPortalPoster'
+import { RootAccessPoster } from './templates/RootAccessPoster'
+import { DeclassifiedPoster } from './templates/DeclassifiedPoster'
+import { DevconCertificateDark, DevconCertificateLight } from './templates/DevconCertificate'
+import type { CertificateFields } from './templates/DevconCertificate'
 
 export interface PrintDimension {
   id: string
@@ -33,6 +37,17 @@ export interface BannerTemplateEntry {
   baseWidthMm?: number
   baseHeightMm?: number
   Component: ComponentType<{ contact?: string }>
+}
+
+export interface CertificateTemplateEntry {
+  id: string
+  label: string
+  direction: string
+  description: string
+  widthMm: number
+  heightMm: number
+  bleedBg: string
+  Component: ComponentType<{ fields?: CertificateFields }>
 }
 
 /**
@@ -213,5 +228,55 @@ export const bannerTemplates: BannerTemplateEntry[] = [
     baseWidthMm: 297,
     baseHeightMm: 420,
     Component: PaperPortalPoster,
+  },
+  {
+    id: 'root-access',
+    label: 'Root Access',
+    direction: 'Security Launch · Terminal Green & Hex Keyhole',
+    description: 'Obsidian (#05080A), hex-code glowing keyhole, terminal green (#3DFF8B), Space Grotesk & JetBrains Mono',
+    defaultSizeId: 'a3-portrait',
+    themeMode: 'dark',
+    bleedBg: '#05080A',
+    baseWidthMm: 297,
+    baseHeightMm: 420,
+    Component: RootAccessPoster,
+  },
+  {
+    id: 'declassified',
+    label: 'Declassified',
+    direction: 'Intelligence Dossier · Peeling Redaction & Stamp',
+    description: 'Paper (#F6F3EC), signal red (#C8281E) stamp, peeling redaction bars, network diagram, Archivo Black & Courier Prime',
+    defaultSizeId: 'a3-portrait',
+    themeMode: 'light',
+    bleedBg: '#F6F3EC',
+    baseWidthMm: 297,
+    baseHeightMm: 420,
+    Component: DeclassifiedPoster,
+  },
+]
+
+/**
+ * Official DEVCON 2027 certificate templates (A4 Landscape: 297 × 210 mm).
+ */
+export const certificateTemplates: CertificateTemplateEntry[] = [
+  {
+    id: 'devcon-cert-dark',
+    label: 'DEVCON Certificate — Dark',
+    direction: 'A4 Landscape · Night Navy & Gold',
+    description: 'Official Participation & Merit certificate with scalloped gold seal, ringed planet watermark, and editable fields',
+    widthMm: 297,
+    heightMm: 210,
+    bleedBg: '#060920',
+    Component: DevconCertificateDark,
+  },
+  {
+    id: 'devcon-cert-light',
+    label: 'DEVCON Certificate — Light',
+    direction: 'A4 Landscape · Ivory, Plum & Gold',
+    description: 'Light-edition Participation & Merit certificate matching the site palette with editable fields and sponsor slots',
+    widthMm: 297,
+    heightMm: 210,
+    bleedBg: '#f6f1e7',
+    Component: DevconCertificateLight,
   },
 ]

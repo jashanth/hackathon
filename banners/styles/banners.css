@@ -1,7 +1,7 @@
 /* ==========================================================================
    DEVCON 2027 — Banners & Posters Studio + Print Styles
    Inherits exact design tokens and typography from src/styles.css and
-   certificates/certificate.html.
+   banners/templates/DevconCertificate.tsx.
    ========================================================================== */
 
 .banners-studio {
@@ -157,6 +157,36 @@
 
 :root[data-theme='light'] .banners-stage {
   background: #e6dfd2;
+}
+
+.banners-empty-state {
+  margin: auto 0;
+  padding: 40px 28px;
+  max-width: 440px;
+  text-align: center;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-solid);
+  color: var(--ink);
+}
+
+.banners-empty-kicker {
+  margin: 0 0 10px;
+  color: var(--gold);
+  font: 500 11px/1 var(--font-mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.banners-empty-title {
+  margin: 0 0 8px;
+  font: 500 22px/1.2 var(--font-display);
+  color: var(--ink);
+}
+
+.banners-empty-copy {
+  margin: 0;
+  color: var(--ink-soft);
+  font: 400 13px/1.5 var(--font-body);
 }
 
 /* Wrapper applying screen zoom without mutating print geometry */

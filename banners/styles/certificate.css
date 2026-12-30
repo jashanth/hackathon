@@ -1,0 +1,386 @@
+/* ==========================================================================
+   DEVCON 2027 — Official Certificate (A4 Landscape: 297mm × 210mm)
+   Scoped React port of the former certificates/certificate.html (dark) and
+   certificates/certificate-light.html (light).
+   ========================================================================== */
+
+.devcon-cert {
+  --cert-font-display: 'Cormorant', Georgia, serif;
+  --cert-font-mono: 'Geist Mono', ui-monospace, monospace;
+  --cert-font-body: 'Instrument Sans', system-ui, sans-serif;
+
+  position: relative;
+  width: 297mm;
+  height: 210mm;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--cert-ink);
+  font-family: var(--cert-font-body);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.devcon-cert * {
+  box-sizing: border-box;
+}
+
+/* Dark theme tokens */
+.devcon-cert.is-dark {
+  --cert-night: #0a1032;
+  --cert-night-deep: #060920;
+  --cert-ink: #f7f2e4;
+  --cert-ink-soft: #c8cde2;
+  --cert-ink-faint: #8f97b8;
+  --cert-gold: #eccf8e;
+  --cert-gold-bright: #fcf0cc;
+  --cert-gold-deep: #a8823a;
+  --cert-ivory: #fbf7ee;
+  --cert-frame-inner: rgba(236, 207, 142, 0.45);
+  --cert-plate-border: #eccf8e;
+  --cert-plate-ring: rgba(236, 207, 142, 0.12);
+  --cert-title-grad: linear-gradient(180deg, #fcf0cc 0%, #eccf8e 58%, #a8823a 100%);
+  --cert-rank-ink: #1a1120;
+  --cert-rank-bg: linear-gradient(100deg, #fcf0cc, #eccf8e 55%, #a8823a);
+  --cert-recipient-ink: #fcf0cc;
+  --cert-recipient-line: rgba(236, 207, 142, 0.55);
+  --cert-sign-line: rgba(236, 207, 142, 0.6);
+  --cert-sponsors-line: rgba(236, 207, 142, 0.25);
+  --cert-slot-bg: rgba(251, 247, 238, 0.04);
+  --cert-slot-border: rgba(236, 207, 142, 0.35);
+  --cert-slot-ink: rgba(200, 205, 226, 0.35);
+  --cert-grid-color: rgba(236, 207, 142, 0.05);
+  --cert-grid-opacity: 0.5;
+
+  background:
+    radial-gradient(120mm 90mm at 12% 8%, rgba(70, 52, 160, 0.38), transparent 70%),
+    radial-gradient(140mm 110mm at 96% 104%, rgba(120, 40, 110, 0.34), transparent 70%),
+    radial-gradient(90mm 70mm at 50% 46%, rgba(236, 207, 142, 0.07), transparent 70%),
+    linear-gradient(160deg, var(--cert-night) 0%, var(--cert-night-deep) 62%, #0b0718 100%);
+}
+
+/* Light theme tokens */
+.devcon-cert.is-light {
+  --cert-bg: #f6f1e7;
+  --cert-bg-deep: #efe8d8;
+  --cert-surface: #fffcf5;
+  --cert-ink: #1a1120;
+  --cert-ink-soft: #4b4152;
+  --cert-ink-faint: #685e6e;
+  --cert-gold: #805a10;
+  --cert-gold-bright: #5e400a;
+  --cert-gold-deep: #a97f2c;
+  --cert-ivory: #fffdf8;
+  --cert-frame-inner: rgba(128, 90, 16, 0.42);
+  --cert-plate-border: #a97f2c;
+  --cert-plate-ring: rgba(128, 90, 16, 0.1);
+  --cert-title-grad: linear-gradient(180deg, #5a2d84 0%, #805a10 62%, #5e400a 100%);
+  --cert-rank-ink: #fdf8ec;
+  --cert-rank-bg: linear-gradient(100deg, #5e400a, #805a10 55%, #a97f2c);
+  --cert-recipient-ink: #5e400a;
+  --cert-recipient-line: rgba(128, 90, 16, 0.48);
+  --cert-sign-line: rgba(128, 90, 16, 0.52);
+  --cert-sponsors-line: rgba(74, 40, 96, 0.16);
+  --cert-slot-bg: rgba(255, 252, 245, 0.62);
+  --cert-slot-border: rgba(128, 90, 16, 0.38);
+  --cert-slot-ink: rgba(104, 94, 110, 0.6);
+  --cert-grid-color: rgba(74, 40, 96, 0.05);
+  --cert-grid-opacity: 0.85;
+
+  background:
+    radial-gradient(120mm 90mm at 12% 8%, rgba(90, 45, 132, 0.08), transparent 70%),
+    radial-gradient(140mm 110mm at 96% 104%, rgba(169, 127, 44, 0.11), transparent 70%),
+    radial-gradient(90mm 70mm at 50% 46%, rgba(255, 252, 245, 0.82), transparent 70%),
+    linear-gradient(160deg, var(--cert-surface) 0%, var(--cert-bg) 62%, var(--cert-bg-deep) 100%);
+}
+
+/* Faint circuit grid */
+.devcon-cert::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: var(--cert-grid-opacity);
+  background-image:
+    linear-gradient(var(--cert-grid-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--cert-grid-color) 1px, transparent 1px);
+  background-size: 8mm 8mm;
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 50%, transparent 35%, #000 100%);
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 50%, transparent 35%, #000 100%);
+}
+
+.cert-art {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.cert-frame {
+  position: absolute;
+  inset: 7mm;
+  border: 0.5mm solid var(--cert-gold);
+  pointer-events: none;
+}
+
+.cert-frame::after {
+  content: '';
+  position: absolute;
+  inset: 1.6mm;
+  border: 0.2mm solid var(--cert-frame-inner);
+}
+
+.cert-corner {
+  position: absolute;
+  width: 16mm;
+  height: 16mm;
+  pointer-events: none;
+}
+
+.cert-corner path {
+  fill: none;
+  stroke: var(--cert-gold);
+  stroke-width: 0.5;
+}
+
+.cert-corner.tl { top: 4.5mm; left: 4.5mm; }
+.cert-corner.tr { top: 4.5mm; right: 4.5mm; transform: scaleX(-1); }
+.cert-corner.bl { bottom: 4.5mm; left: 4.5mm; transform: scaleY(-1); }
+.cert-corner.br { bottom: 4.5mm; right: 4.5mm; transform: scale(-1); }
+
+.cert-content {
+  position: absolute;
+  inset: 13mm 18mm 11mm;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.cert-masthead {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8mm;
+  width: 100%;
+}
+
+.cert-plate {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 19mm;
+  max-width: 72mm;
+  padding: 2.4mm 4mm;
+  background: var(--cert-ivory);
+  border: 0.3mm solid var(--cert-plate-border);
+  box-shadow: 0 0 0 1.2mm var(--cert-plate-ring);
+}
+
+.cert-plate img {
+  display: block;
+  max-height: 14.2mm;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+}
+
+.cert-plate.left { justify-self: start; }
+.cert-plate.right { justify-self: end; }
+
+.cert-event {
+  display: grid;
+  gap: 1.4mm;
+}
+
+.cert-eyebrow {
+  color: var(--cert-gold);
+  font: 500 8.4pt var(--cert-font-mono);
+  letter-spacing: 0.32em;
+}
+
+.cert-name {
+  font: 500 15pt/1 var(--cert-font-display);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cert-ink);
+}
+
+.cert-meta {
+  color: var(--cert-ink-soft);
+  font: 400 7.4pt var(--cert-font-mono);
+  letter-spacing: 0.2em;
+}
+
+.cert-title {
+  margin: 7mm 0 0;
+  width: 100%;
+  font: 300 48pt/0.95 var(--cert-font-display);
+  letter-spacing: 0.01em;
+  color: var(--cert-ink);
+}
+
+.cert-title em {
+  display: block;
+  width: 100%;
+  margin-top: 1.5mm;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 30pt;
+  line-height: 1.08;
+  background: var(--cert-title-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.cert-rule {
+  display: flex;
+  align-items: center;
+  gap: 3mm;
+  width: 92mm;
+  margin: 4mm 0 3.5mm;
+  color: var(--cert-gold);
+}
+
+.cert-rule::before,
+.cert-rule::after {
+  content: '';
+  flex: 1;
+  height: 0.25mm;
+  background: linear-gradient(90deg, transparent, var(--cert-gold));
+}
+
+.cert-rule::after {
+  transform: scaleX(-1);
+}
+
+.cert-rule svg {
+  width: 3.4mm;
+  height: 3.4mm;
+  fill: var(--cert-gold);
+}
+
+.cert-rank {
+  display: inline-block;
+  margin: 0 0 3mm;
+  padding: 1.4mm 5mm;
+  color: var(--cert-rank-ink);
+  background: var(--cert-rank-bg);
+  font: 600 9pt var(--cert-font-mono);
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+}
+
+.cert-lede {
+  margin: 0;
+  color: var(--cert-ink-soft);
+  font: 400 10pt var(--cert-font-body);
+  letter-spacing: 0.04em;
+}
+
+.cert-recipient {
+  min-width: 150mm;
+  margin: 2mm 0 0;
+  padding: 0 6mm 2mm;
+  font: italic 400 36pt/1.1 var(--cert-font-display);
+  color: var(--cert-recipient-ink);
+  border-bottom: 0.3mm solid var(--cert-recipient-line);
+}
+
+.cert-body {
+  max-width: 196mm;
+  margin: 4mm 0 0;
+  color: var(--cert-ink-soft);
+  font: 400 10.6pt/1.62 var(--cert-font-body);
+}
+
+.cert-body b {
+  color: var(--cert-ink);
+  font-weight: 600;
+}
+
+.cert-footer {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto 1fr 1fr;
+  align-items: end;
+  gap: 6mm;
+  width: 100%;
+  margin-top: auto;
+}
+
+.cert-sign {
+  display: grid;
+  gap: 1.2mm;
+  padding-top: 11mm;
+}
+
+.cert-sign span:first-child {
+  height: 0.25mm;
+  background: var(--cert-sign-line);
+}
+
+.cert-sign b {
+  font: 500 9.6pt var(--cert-font-body);
+  color: var(--cert-ink);
+}
+
+.cert-sign small {
+  color: var(--cert-ink-faint);
+  font: 400 7.2pt var(--cert-font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.cert-seal {
+  width: 30mm;
+  height: 30mm;
+  justify-self: center;
+}
+
+.cert-sponsors {
+  display: grid;
+  grid-template-columns: auto repeat(4, 1fr);
+  align-items: center;
+  gap: 4mm;
+  width: 100%;
+  margin-top: 5mm;
+  padding-top: 3.2mm;
+  border-top: 0.2mm solid var(--cert-sponsors-line);
+}
+
+.cert-sponsors > span {
+  color: var(--cert-gold);
+  font: 500 7pt var(--cert-font-mono);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.cert-slot {
+  display: grid;
+  place-items: center;
+  height: 12mm;
+  background: var(--cert-slot-bg);
+  border: 0.25mm dashed var(--cert-slot-border);
+  color: var(--cert-slot-ink);
+  font: 400 6.4pt var(--cert-font-mono);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.cert-serial {
+  position: absolute;
+  right: 11mm;
+  bottom: 2.4mm;
+  color: var(--cert-ink-faint);
+  font: 400 6.4pt var(--cert-font-mono);
+  letter-spacing: 0.14em;
+}
+
+.devcon-cert [contenteditable]:focus {
+  outline: 0.3mm dashed var(--cert-gold);
+  outline-offset: 1mm;
+}

@@ -1,0 +1,425 @@
+/* ==========================================================================
+   DEVCON 2027 — Declassified Poster (Native A3 Portrait: 297mm × 420mm)
+   Opened intelligence dossier.
+   Colours: Paper #F6F3EC, Ink #141414, Signal Red #C8281E.
+   Type: Archivo Black (DEVCON, prize), Courier Prime (file text), Inter (small details).
+   Rules: never redact real info, no government emblems, no fingerprint, no text < 11pt.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Courier+Prime:wght@400;700&family=Inter:wght@400;500;600;700&family=Noto+Sans:wght@600;700&display=swap');
+
+.declassified-poster {
+  --dc-paper: #F6F3EC;
+  --dc-ink: #141414;
+  --dc-ink-soft: rgba(20, 20, 20, 0.78);
+  --dc-red: #C8281E;
+  --dc-rule: rgba(20, 20, 20, 0.34);
+  --dc-margin: 16mm;
+
+  --dc-font-display: 'Archivo Black', Impact, sans-serif;
+  --dc-font-type: 'Courier Prime', 'Courier New', monospace;
+  --dc-font-sans: 'Inter', system-ui, sans-serif;
+  --dc-font-rupee: 'Noto Sans', 'Inter', sans-serif;
+
+  position: relative;
+  width: 297mm;
+  height: 420mm;
+  overflow: hidden;
+  isolation: isolate;
+  transform-origin: top left;
+  transform: scale(var(--poster-scale, 1));
+  background: var(--dc-paper);
+  color: var(--dc-ink);
+  font-family: var(--dc-font-sans);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.declassified-poster * {
+  box-sizing: border-box;
+}
+
+/* Subtle paper grain */
+.dc-grain-svg {
+  position: absolute;
+  inset: 0;
+  width: 297mm;
+  height: 420mm;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Single realistic horizontal fold crease across mid-page */
+.dc-fold-crease {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 201mm;
+  height: 6mm;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(20, 20, 20, 0) 0%,
+    rgba(20, 20, 20, 0.05) 44%,
+    rgba(255, 255, 255, 0.42) 54%,
+    rgba(20, 20, 20, 0) 100%
+  );
+}
+
+.dc-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  padding: var(--dc-margin);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+/* 1. Masthead */
+.dc-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dc-logos {
+  display: flex;
+  align-items: center;
+  gap: 5mm;
+}
+
+.dc-logo-kgrcet {
+  height: 12mm;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.dc-logo-rule {
+  width: 0.35mm;
+  height: 8.5mm;
+  background: var(--dc-rule);
+}
+
+.dc-logo-cseh {
+  height: 11mm;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.dc-case-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1mm;
+  font-family: var(--dc-font-type);
+}
+
+.dc-case-id {
+  font-size: 12pt;
+  font-weight: 700;
+  color: var(--dc-ink);
+  letter-spacing: 0.04em;
+}
+
+.dc-case-status {
+  font-size: 11pt;
+  font-weight: 700;
+  color: var(--dc-red);
+  letter-spacing: 0.12em;
+}
+
+.dc-rule-top {
+  margin-top: 4mm;
+  width: 100%;
+  height: 0.7mm;
+  background: var(--dc-ink);
+}
+
+/* 2. Hero: network diagram + stamp + peeling redaction bars around DEVCON */
+.dc-hero {
+  position: relative;
+  margin-top: 6mm;
+  width: 100%;
+  padding-bottom: 4mm;
+}
+
+.dc-network-svg {
+  width: 265mm;
+  height: 70mm;
+  display: block;
+}
+
+/* Rotated signal-red rubber stamp */
+.dc-stamp {
+  position: absolute;
+  top: 76mm;
+  right: 2mm;
+  padding: 2.6mm 6.5mm;
+  border: 1.1mm solid var(--dc-red);
+  outline: 0.4mm solid rgba(200, 40, 30, 0.55);
+  outline-offset: -2.2mm;
+  color: var(--dc-red);
+  font-family: var(--dc-font-type);
+  font-size: 20pt;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transform: rotate(-8deg);
+  background: rgba(246, 243, 236, 0.92);
+  z-index: 4;
+}
+
+.dc-wordmark-stage {
+  position: relative;
+  margin-top: 4mm;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.dc-peel-top {
+  width: 176mm;
+  height: 11.5mm;
+  display: block;
+  margin-bottom: -2.2mm;
+  margin-left: 8mm;
+  z-index: 3;
+}
+
+.dc-devcon {
+  margin: 0;
+  font-family: var(--dc-font-display);
+  font-size: 98pt;
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  color: var(--dc-ink);
+  text-transform: uppercase;
+  position: relative;
+  z-index: 2;
+}
+
+.dc-peel-bottom {
+  width: 176mm;
+  height: 11mm;
+  display: block;
+  margin-top: -2.2mm;
+  margin-left: 52mm;
+  z-index: 3;
+}
+
+/* 3. Format line */
+.dc-format {
+  margin: 6mm 0 0;
+  font-family: var(--dc-font-type);
+  font-size: 13pt;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dc-ink);
+}
+
+/* 4. Reward: ₹2,00,000 Prize Pool */
+.dc-prize {
+  margin: 5mm 0 0;
+  font-family: var(--dc-font-display);
+  font-size: 36pt;
+  font-weight: 400;
+  line-height: 1.08;
+  color: var(--dc-ink);
+}
+
+.dc-reward-tag {
+  color: var(--dc-red);
+  text-transform: uppercase;
+}
+
+.dc-rupee {
+  font-family: var(--dc-font-rupee);
+  font-weight: 700;
+  font-size: 0.9em;
+  margin-right: 0.03em;
+}
+
+/* 5. Typed form fields */
+.dc-form-grid {
+  margin-top: 7mm;
+  width: 100%;
+  border-top: 0.6mm solid var(--dc-ink);
+  border-bottom: 0.6mm solid var(--dc-ink);
+}
+
+.dc-field {
+  display: grid;
+  grid-template-columns: 42mm 1fr;
+  align-items: baseline;
+  gap: 5mm;
+  padding: 4mm 0;
+  border-bottom: 0.35mm dashed var(--dc-rule);
+}
+
+.dc-field-last {
+  border-bottom: 0;
+}
+
+.dc-field-label {
+  font-family: var(--dc-font-type);
+  font-size: 11.5pt;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--dc-red);
+}
+
+.dc-field-value {
+  font-family: var(--dc-font-type);
+  font-size: 12.5pt;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--dc-ink);
+}
+
+.dc-field-rupee {
+  font-family: var(--dc-font-rupee);
+  font-weight: 700;
+  margin-right: 0.04em;
+}
+
+/* 6. Objectives: five tracks */
+.dc-objectives {
+  margin-top: 7mm;
+  width: 100%;
+}
+
+.dc-section-heading {
+  margin: 0 0 3.5mm;
+  display: flex;
+  align-items: center;
+  gap: 3mm;
+  font-family: var(--dc-font-type);
+  font-size: 12pt;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--dc-ink);
+}
+
+.dc-red-dot {
+  width: 3mm;
+  height: 3mm;
+  border-radius: 50%;
+  background: var(--dc-red);
+  display: inline-block;
+}
+
+.dc-obj-grid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  column-gap: 10mm;
+  row-gap: 2.8mm;
+}
+
+.dc-obj-item {
+  display: flex;
+  align-items: baseline;
+  gap: 3mm;
+}
+
+.dc-obj-code {
+  font-family: var(--dc-font-type);
+  font-size: 11.5pt;
+  font-weight: 700;
+  color: var(--dc-red);
+  min-width: 8mm;
+}
+
+.dc-obj-text {
+  font-family: var(--dc-font-sans);
+  font-size: 12.5pt;
+  font-weight: 600;
+  color: var(--dc-ink);
+}
+
+/* 7. QR action row */
+.dc-action-row {
+  margin-top: auto;
+  padding-top: 5mm;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 9mm;
+}
+
+.dc-qr-box {
+  width: 47mm;
+  height: 47mm;
+  background: #FFFFFF;
+  padding: 2mm;
+  border: 0.5mm solid var(--dc-ink);
+  flex-shrink: 0;
+}
+
+.dc-qr-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.dc-action-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2mm;
+}
+
+.dc-mission-title {
+  margin: 0;
+  font-family: var(--dc-font-display);
+  font-size: 21pt;
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--dc-ink);
+  text-transform: uppercase;
+}
+
+.dc-url {
+  margin: 0;
+  font-family: var(--dc-font-type);
+  font-size: 13pt;
+  font-weight: 700;
+  color: var(--dc-red);
+}
+
+.dc-contact {
+  margin: 1mm 0 0;
+  font-family: var(--dc-font-sans);
+  font-size: 11pt;
+  font-weight: 500;
+  color: var(--dc-ink);
+}
+
+.dc-contact strong {
+  color: var(--dc-ink);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+/* 8. Footer */
+.dc-footer {
+  margin-top: 5.5mm;
+  width: 100%;
+  font-family: var(--dc-font-sans);
+  font-size: 11pt;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--dc-ink-soft);
+}

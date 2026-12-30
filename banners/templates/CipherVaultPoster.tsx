@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import QRCode from 'qrcode'
 import kgrcetLogo from '../assets/kgrcet-logo.png'
-import csehLogo from '../../certificates/assets/cseh-club-logo.png'
+import csehLogo from '../assets/cseh-club-logo.png'
 import { devconPosterData } from '../data/eventPoster'
 import type { PosterData } from '../data/eventPoster'
 import '../styles/cipher-vault.css'

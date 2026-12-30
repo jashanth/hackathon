@@ -1,11 +1,11 @@
 # DEVCON 2027
-Official website, registration portal, and organizer console for **DEVCON 2027** — a  national-level hackathon organized by the Department of Computer Science & Engineering and the Cybersecurity & Ethical Hacking Club (CSEH) at KG Reddy College of Engineering & Technology (KGRCET), Hyderabad.
+Official website, registration portal, and organizer console for **DEVCON 2027** — a 36-hour national-level hackathon organized by the Department of Computer Science & Engineering and the Cybersecurity & Ethical Hacking Club (CSEH) at KG Reddy College of Engineering & Technology (KGRCET), Hyderabad.
 
 Built with a raw `node:http` backend, Node's built-in `node:sqlite` (`DatabaseSync`), and a React/Vite frontend.
 
 ## Event Overview
 - **Event Name**: DEVCON 2027
-- **Dates**: March 12–13, 2027 ( starting 09:00 AM - 07:00  PM IST Each day)
+- **Dates**: March 12–13, 2027 (36 Hours, starting 10:00 AM IST)
 - **Venue**: KG Reddy College of Engineering & Technology (KGRCET), Moinabad, Hyderabad
 - **Contact**: `cseh@kgrcet.edu.in`
 
@@ -19,7 +19,6 @@ Built with a raw `node:http` backend, Node's built-in `node:sqlite` (`DatabaseSy
 
 ### Development
 ```bash
-# Install dependencies
 npm install
 
 # Start both backend (port 3001 or next available) and Vite dev server (port 5173) with API proxying
