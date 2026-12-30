@@ -1,0 +1,653 @@
+/* ==========================================================================
+   DEVCON 2027 — Star Atlas Poster (Native A3 Portrait: 297mm × 420mm)
+   Vintage Astronomy Chart: Warm Ivory (#F7F2E7), Ink Blue (#14284B),
+   Copper (#A8622D). Cormorant Garamond headings, Inter details.
+   Art strictly behind title zone only. No card boxes. Minimum text >= 11pt.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&family=Noto+Sans:wght@500;600;700&display=swap');
+
+.star-atlas-poster {
+  --sa-ivory: #F7F2E7;
+  --sa-ink: #14284B;
+  --sa-ink-soft: #2E4266;
+  --sa-ink-muted: #4C5F80;
+  --sa-copper: #A8622D;
+  --sa-line: rgba(20, 40, 75, 0.24);
+  --sa-line-copper: rgba(168, 98, 45, 0.45);
+  --sa-margin-x: 16mm;
+  --sa-margin-y: 14mm;
+
+  --sa-font-display: 'Cormorant Garamond', Georgia, serif;
+  --sa-font-body: 'Inter', system-ui, sans-serif;
+  --sa-font-rupee: 'Noto Sans', 'Inter', sans-serif;
+
+  position: relative;
+  width: 297mm;
+  height: 420mm;
+  overflow: hidden;
+  isolation: isolate;
+  transform-origin: top left;
+  transform: scale(var(--poster-scale, 1));
+  background: var(--sa-ivory);
+  color: var(--sa-ink);
+  font-family: var(--sa-font-body);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.star-atlas-poster * {
+  box-sizing: border-box;
+}
+
+/* Inline SVG kept strictly behind the top title zone only (never behind details) */
+.sa-celestial-art {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 297mm;
+  height: 99mm;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Subtle vintage chart border */
+.sa-chart-border {
+  position: absolute;
+  inset: 7mm;
+  border: 0.35mm solid var(--sa-line);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.sa-chart-border::after {
+  content: '';
+  position: absolute;
+  inset: 1.5mm;
+  border: 0.2mm solid var(--sa-line-copper);
+}
+
+.sa-inner {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  padding: var(--sa-margin-y) var(--sa-margin-x);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* 1. Masthead: KGRCET & CSEH logos + National Edition · Dept */
+.sa-masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8mm;
+  flex-shrink: 0;
+}
+
+.sa-logos {
+  display: flex;
+  align-items: center;
+  gap: 6.5mm;
+}
+
+.sa-logo-kgrcet {
+  display: block;
+  height: 12mm;
+  width: auto;
+  object-fit: contain;
+}
+
+.sa-logo-cseh {
+  display: block;
+  height: 10.8mm;
+  width: auto;
+  object-fit: contain;
+}
+
+.sa-masthead-meta {
+  text-align: right;
+  font-family: var(--sa-font-body);
+  font-weight: 600;
+  font-size: 11.2pt;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  color: var(--sa-ink-soft);
+}
+
+.sa-masthead-meta strong {
+  color: var(--sa-copper);
+  font-weight: 700;
+}
+
+/* 2. Title Hero (over the half celestial globe & constellation art) */
+.sa-title-zone {
+  padding: 5mm 0 3mm;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.sa-eyebrow {
+  margin: 0;
+  font-family: var(--sa-font-body);
+  font-weight: 600;
+  font-size: 12pt;
+  line-height: 1.2;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--sa-copper);
+}
+
+.sa-title {
+  margin: 2.5mm 0 0;
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4.5mm;
+  font-family: var(--sa-font-display);
+  line-height: 0.9;
+}
+
+.sa-title-main {
+  font-size: 80pt;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sa-ink);
+  text-shadow: 0 0 14px rgba(247, 242, 231, 0.95);
+}
+
+.sa-title-year {
+  font-size: 54pt;
+  font-weight: 600;
+  font-style: italic;
+  letter-spacing: 0.04em;
+  font-variant-numeric: lining-nums;
+  color: var(--sa-copper);
+  text-shadow: 0 0 12px rgba(247, 242, 231, 0.95);
+}
+
+.sa-description {
+  margin: 3mm 0 0;
+  font-family: var(--sa-font-body);
+  font-weight: 600;
+  font-size: 13.5pt;
+  line-height: 1.2;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--sa-ink);
+}
+
+/* 3. Dates & Full Venue (strictly below the chart art) */
+.sa-date-venue {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.8mm;
+  flex-shrink: 0;
+}
+
+.sa-dates {
+  margin: 0;
+  font-family: var(--sa-font-display);
+  font-weight: 700;
+  font-size: 24pt;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  font-variant-numeric: lining-nums;
+  color: var(--sa-ink);
+}
+
+.sa-venue {
+  margin: 0;
+  font-family: var(--sa-font-body);
+  font-weight: 500;
+  font-size: 11.5pt;
+  line-height: 1.3;
+  color: var(--sa-ink-soft);
+}
+
+.sa-venue strong {
+  color: var(--sa-copper);
+  font-weight: 700;
+}
+
+/* 4. Prize Line */
+.sa-prize-row {
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.sa-prize {
+  margin: 0;
+  font-family: var(--sa-font-display);
+  font-weight: 700;
+  font-size: 36pt;
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--sa-copper);
+}
+
+.sa-rupee {
+  font-family: var(--sa-font-rupee);
+  font-weight: 600;
+  font-size: 0.78em;
+  margin-right: 0.04em;
+  position: relative;
+  top: -0.02em;
+}
+
+/* 5. Telemetry Strip (open horizontal strip, no card boxes) */
+.sa-metrics-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: start;
+  gap: 5mm;
+  padding: 3.5mm 0;
+  border-top: 0.35mm solid var(--sa-ink);
+  border-bottom: 0.35mm solid var(--sa-ink);
+  flex-shrink: 0;
+}
+
+.sa-metric-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1mm;
+}
+
+.sa-metric-val {
+  font-family: var(--sa-font-display);
+  font-weight: 700;
+  font-size: 24pt;
+  line-height: 1;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--sa-ink);
+}
+
+.sa-metric-val .sa-rupee-sm {
+  font-family: var(--sa-font-rupee);
+  font-weight: 600;
+  font-size: 0.8em;
+}
+
+.sa-metric-label {
+  font-family: var(--sa-font-body);
+  font-weight: 700;
+  font-size: 11.2pt;
+  line-height: 1.2;
+  color: var(--sa-copper);
+}
+
+.sa-metric-detail {
+  font-family: var(--sa-font-body);
+  font-weight: 400;
+  font-size: 11pt;
+  line-height: 1.25;
+  color: var(--sa-ink-soft);
+}
+
+/* 6. Event Schedule — ONE continuous constellation timeline (NOT 3 boxes) */
+.sa-schedule {
+  display: flex;
+  flex-direction: column;
+  gap: 3mm;
+  flex-shrink: 0;
+}
+
+.sa-section-head {
+  display: flex;
+  align-items: center;
+  gap: 4mm;
+}
+
+.sa-section-head h2 {
+  margin: 0;
+  font-family: var(--sa-font-display);
+  font-weight: 700;
+  font-size: 18pt;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--sa-ink);
+  white-space: nowrap;
+}
+
+.sa-section-rule {
+  flex: 1;
+  height: 0.25mm;
+  background: var(--sa-line-copper);
+}
+
+.sa-constellation-track {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6mm;
+  padding-top: 1mm;
+}
+
+/* Horizontal copper constellation line passing through the 3 star nodes */
+.sa-constellation-line {
+  position: absolute;
+  top: 4.3mm;
+  left: 16.6%;
+  right: 16.6%;
+  height: 0.3mm;
+  background: var(--sa-copper);
+  z-index: 0;
+}
+
+.sa-day-node {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.sa-star-marker {
+  width: 6.6mm;
+  height: 6.6mm;
+  background: var(--sa-ivory);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.8mm;
+}
+
+.sa-star-marker svg {
+  width: 5.5mm;
+  height: 5.5mm;
+  display: block;
+}
+
+.sa-day-label {
+  font-family: var(--sa-font-display);
+  font-weight: 700;
+  font-size: 15pt;
+  line-height: 1.1;
+  font-variant-numeric: lining-nums;
+  color: var(--sa-copper);
+}
+
+.sa-day-date {
+  margin-top: 0.6mm;
+  font-family: var(--sa-font-body);
+  font-weight: 600;
+  font-size: 11.2pt;
+  line-height: 1.25;
+  color: var(--sa-ink);
+}
+
+.sa-day-time {
+  margin-top: 0.6mm;
+  font-family: var(--sa-font-body);
+  font-weight: 600;
+  font-size: 11.2pt;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+  color: var(--sa-ink-soft);
+}
+
+.sa-day-items {
+  margin: 1.4mm 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8mm;
+  font-family: var(--sa-font-body);
+  font-weight: 500;
+  font-size: 11.2pt;
+  line-height: 1.28;
+  color: var(--sa-ink);
+}
+
+.sa-day-food {
+  margin-top: 1.2mm;
+  font-family: var(--sa-font-body);
+  font-weight: 500;
+  font-size: 11pt;
+  line-height: 1.25;
+  color: var(--sa-ink-muted);
+}
+
+.sa-day-food strong {
+  color: var(--sa-copper);
+  font-weight: 700;
+}
+
+/* 7. Two Columns: Challenge Tracks | Organisers, Collaborators, Department & Eligibility */
+.sa-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1.06fr;
+  gap: 9mm;
+  padding: 3.5mm 0;
+  border-top: 0.3mm solid var(--sa-line);
+  border-bottom: 0.3mm solid var(--sa-line);
+  flex-shrink: 0;
+}
+
+.sa-col-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 2.2mm;
+  padding-bottom: 1.4mm;
+  border-bottom: 0.25mm solid var(--sa-line-copper);
+}
+
+.sa-col-head h3 {
+  margin: 0;
+  font-family: var(--sa-font-display);
+  font-weight: 700;
+  font-size: 16pt;
+  line-height: 1.1;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--sa-ink);
+}
+
+.sa-col-head span {
+  font-family: var(--sa-font-body);
+  font-weight: 700;
+  font-size: 11.5pt;
+  color: var(--sa-copper);
+}
+
+.sa-tracks-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.sa-track-row {
+  display: flex;
+  align-items: baseline;
+  gap: 3mm;
+  padding: 2mm 0;
+  border-bottom: 0.2mm solid rgba(20, 40, 75, 0.14);
+}
+
+.sa-track-row:last-child {
+  border-bottom: 0;
+}
+
+.sa-track-num {
+  font-family: var(--sa-font-body);
+  font-weight: 700;
+  font-size: 11.2pt;
+  font-variant-numeric: tabular-nums;
+  color: var(--sa-copper);
+}
+
+.sa-track-name {
+  font-family: var(--sa-font-display);
+  font-weight: 600;
+  font-size: 16.5pt;
+  line-height: 1.18;
+  font-variant-numeric: lining-nums;
+  color: var(--sa-ink);
+}
+
+.sa-org-col {
+  padding-left: 7mm;
+  border-left: 0.25mm solid var(--sa-line);
+  display: flex;
+  flex-direction: column;
+  gap: 2.4mm;
+}
+
+.sa-org-item h4 {
+  margin: 0 0 0.5mm;
+  font-family: var(--sa-font-body);
+  font-weight: 700;
+  font-size: 11pt;
+  line-height: 1.15;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--sa-copper);
+}
+
+.sa-org-item p {
+  margin: 0;
+  font-family: var(--sa-font-body);
+  font-weight: 500;
+  font-size: 11.5pt;
+  line-height: 1.3;
+  color: var(--sa-ink);
+}
+
+.sa-elig-list {
+  margin: 1mm 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6mm;
+  font-family: var(--sa-font-body);
+  font-weight: 400;
+  font-size: 11.2pt;
+  line-height: 1.28;
+  color: var(--sa-ink-soft);
+}
+
+.sa-elig-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 1.8mm;
+}
+
+.sa-elig-list li::before {
+  content: '·';
+  color: var(--sa-copper);
+  font-weight: 700;
+}
+
+/* 8. Bottom QR (>= 45 mm) + Register At + Contact */
+.sa-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8mm;
+  flex-shrink: 0;
+}
+
+.sa-qr-group {
+  display: flex;
+  align-items: center;
+  gap: 6mm;
+}
+
+.sa-qr-box {
+  width: 48mm;
+  height: 48mm;
+  padding: 2mm;
+  background: #FFFFFF;
+  flex-shrink: 0;
+}
+
+.sa-qr-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.sa-qr-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5mm;
+}
+
+.sa-scan-title {
+  margin: 0;
+  font-family: var(--sa-font-display);
+  font-weight: 700;
+  font-size: 22pt;
+  line-height: 1.05;
+  color: var(--sa-ink);
+}
+
+.sa-reg-label {
+  margin: 0;
+  font-family: var(--sa-font-body);
+  font-weight: 700;
+  font-size: 11pt;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--sa-copper);
+}
+
+.sa-reg-url {
+  margin: 0;
+  font-family: var(--sa-font-body);
+  font-weight: 600;
+  font-size: 13pt;
+  line-height: 1.2;
+  color: var(--sa-ink);
+}
+
+.sa-contact-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  gap: 1.6mm;
+}
+
+.sa-contact-label {
+  font-family: var(--sa-font-body);
+  font-weight: 700;
+  font-size: 11.2pt;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--sa-copper);
+}
+
+.sa-contact-val {
+  font-family: var(--sa-font-body);
+  font-weight: 600;
+  font-size: 13pt;
+  line-height: 1.2;
+  color: var(--sa-ink);
+}
+
+.sa-contact-rule {
+  display: block;
+  width: 58mm;
+  height: 0.3mm;
+  margin-top: 4mm;
+  background: var(--sa-line-copper);
+}

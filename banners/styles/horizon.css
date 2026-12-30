@@ -1,0 +1,350 @@
+/* ==========================================================================
+   DEVCON 2027 — The Horizon Poster (Native A3 Portrait: 297mm × 420mm)
+   Film poster aesthetic: lone walker at sunrise, huge quiet sky,
+   details resting on dark water. Website fonts only (Cormorant,
+   Instrument Sans, Geist Mono). No boxes, no schedule, no text < 11pt,
+   no faded grey text.
+   ========================================================================== */
+
+.horizon-film-poster {
+  --hz-void: #060714;
+  --hz-ivory: #f5efe3;
+  --hz-gold: #dcb872;
+  --hz-gold-bright: #f8e8c0;
+  --hz-line: rgba(220, 184, 114, 0.36);
+  --hz-margin: 16mm;
+
+  position: relative;
+  width: 297mm;
+  height: 420mm;
+  overflow: hidden;
+  isolation: isolate;
+  transform-origin: top left;
+  transform: scale(var(--poster-scale, 1));
+  background: var(--hz-void);
+  color: var(--hz-ivory);
+  font-family: var(--font-body);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.horizon-film-poster * {
+  box-sizing: border-box;
+}
+
+/* Portrait WebGL Scene 2 artwork (2800 × 3960 px, exact A3 ratio) */
+.hz-art-img {
+  position: absolute;
+  inset: 0;
+  width: 297mm;
+  height: 420mm;
+  display: block;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Soft dark gradient over lower dark water so ivory/gold copy stays high-contrast */
+.hz-water-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(4, 5, 16, 0.14) 0%,
+    rgba(4, 5, 16, 0) 24%,
+    rgba(4, 5, 16, 0) 56%,
+    rgba(5, 7, 19, 0.72) 63%,
+    rgba(5, 7, 18, 0.88) 74%,
+    rgba(4, 5, 14, 0.94) 100%
+  );
+}
+
+.hz-content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  padding: 15mm var(--hz-margin);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* SKY ZONE */
+/* 1. KGRCET & CSEH logos on small ivory tiles, left and right */
+.hz-logos {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.hz-logo-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.8mm 3.2mm;
+  background: var(--hz-ivory);
+}
+
+.hz-logo-kgrcet {
+  display: block;
+  height: 10mm;
+  width: auto;
+  object-fit: contain;
+}
+
+.hz-logo-cseh {
+  display: block;
+  height: 9.2mm;
+  width: auto;
+  object-fit: contain;
+}
+
+/* 2. DEVCON 2027 small, mono, gold, widely spaced */
+.hz-kicker {
+  margin: 8mm 0 0;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 12pt;
+  line-height: 1.2;
+  letter-spacing: 0.34em;
+  text-indent: 0.34em;
+  text-transform: uppercase;
+  color: var(--hz-gold);
+}
+
+/* 3. "Welcome to the" (ivory) / "World of Possibilities." (gold italic) */
+.hz-tagline-serif {
+  margin: 6mm 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--font-display);
+  line-height: 1.04;
+}
+
+.hz-welcome {
+  font-weight: 300;
+  font-size: 32pt;
+  letter-spacing: 0.02em;
+  color: var(--hz-ivory);
+}
+
+.hz-world {
+  font-weight: 400;
+  font-style: italic;
+  font-size: 38pt;
+  letter-spacing: 0.015em;
+  color: var(--hz-gold-bright);
+}
+
+/* 4. DEVCON very large in ivory & gold serif — biggest text on the page */
+.hz-title {
+  margin: 6mm 0 0;
+  padding: 0;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: 164pt;
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  background: linear-gradient(180deg, #f5efe3 16%, #f8e8c0 58%, #dcb872 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* 5. A 3-Day National Level Hackathon */
+.hz-format-line {
+  margin: 1mm 0 0;
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 12.5pt;
+  line-height: 1.2;
+  letter-spacing: 0.2em;
+  text-indent: 0.2em;
+  text-transform: uppercase;
+  color: var(--hz-ivory);
+}
+
+/* HORIZON WINDOW (6. Walker and sun untouched — zero text across them) */
+.hz-horizon-clear {
+  height: 105mm;
+  width: 100%;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+/* DARK WATER ZONE */
+.hz-water-block {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* 7. ₹2,00,000 Prize Pool — large gold */
+.hz-prize {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 44pt;
+  line-height: 1.04;
+  letter-spacing: 0.02em;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--hz-gold-bright);
+  white-space: nowrap;
+}
+
+.hz-rupee {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.78em;
+  margin-right: 0.04em;
+  position: relative;
+  top: -0.02em;
+}
+
+/* 8. Dates | Venue | ₹549 split by gold hairlines */
+.hz-info-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  border-top: 0.25mm solid var(--hz-line);
+  border-bottom: 0.25mm solid var(--hz-line);
+}
+
+.hz-info-cell {
+  padding: 2.6mm 4mm;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7mm;
+  border-right: 0.25mm solid var(--hz-line);
+}
+
+.hz-info-cell:last-child {
+  border-right: 0;
+}
+
+.hz-info-main {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 19pt;
+  line-height: 1.1;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--hz-ivory);
+}
+
+.hz-info-rupee {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.82em;
+}
+
+.hz-info-sub {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 11pt;
+  line-height: 1.2;
+  color: var(--hz-gold);
+}
+
+/* 9. Five tracks in two clean lines */
+.hz-tracks {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 12.5pt;
+  line-height: 1.42;
+  color: var(--hz-ivory);
+}
+
+.hz-dot {
+  color: var(--hz-gold);
+  margin: 0 2mm;
+}
+
+/* 10. QR (>= 45 mm) on ivory tile + Scan to register + website + contact */
+.hz-action-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8mm;
+}
+
+.hz-qr-tile {
+  width: 46mm;
+  height: 46mm;
+  padding: 2.4mm;
+  background: var(--hz-ivory);
+  flex-shrink: 0;
+}
+
+.hz-qr-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hz-action-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 1.2mm;
+}
+
+.hz-scan-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 22pt;
+  line-height: 1.05;
+  color: var(--hz-gold-bright);
+}
+
+.hz-url {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 13pt;
+  line-height: 1.2;
+  color: var(--hz-ivory);
+}
+
+.hz-contact {
+  margin: 0.8mm 0 0;
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 11pt;
+  line-height: 1.25;
+  color: var(--hz-ivory);
+}
+
+.hz-contact strong {
+  color: var(--hz-gold);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* 11. Organisers and collaborators, small (>= 11pt) */
+.hz-credits {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 11pt;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  color: var(--hz-ivory);
+}

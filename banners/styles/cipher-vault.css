@@ -1,0 +1,317 @@
+/* ==========================================================================
+   DEVCON 2027 — Cipher Vault Poster (Native A3 Portrait: 297mm × 420mm)
+   Engraved bank-vault seal concept.
+   Colours: Deep Emerald (#0B2E26), Gold (#C9A45C), Ivory (#F3EDDD).
+   Type: Cinzel (DEVCON), Cormorant Garamond (Prize), Inter (Details).
+   All copy >= 14.2pt on A3 (>= 10pt when scaled to A4).
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans:wght@500;600&display=swap');
+
+.cipher-vault-poster {
+  --cv-emerald: #0B2E26;
+  --cv-emerald-center: #0F3B31;
+  --cv-emerald-edge: #07221B;
+  --cv-gold: #C9A45C;
+  --cv-gold-soft: rgba(201, 164, 92, 0.45);
+  --cv-ivory: #F3EDDD;
+  --cv-ivory-muted: rgba(243, 237, 221, 0.84);
+  --cv-qr-ink: #07211B;
+  --cv-margin: 14mm;
+
+  --cv-font-title: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+  --cv-font-prize: 'Cormorant Garamond', Georgia, serif;
+  --cv-font-body: 'Inter', system-ui, sans-serif;
+  --cv-font-rupee: 'Noto Sans', 'Inter', sans-serif;
+
+  position: relative;
+  width: 297mm;
+  height: 420mm;
+  overflow: hidden;
+  isolation: isolate;
+  transform-origin: top left;
+  transform: scale(var(--poster-scale, 1));
+  background:
+    radial-gradient(155mm 155mm at 50% 31%, var(--cv-emerald-center) 0%, var(--cv-emerald) 56%, var(--cv-emerald-edge) 100%);
+  color: var(--cv-ivory);
+  font-family: var(--cv-font-body);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.cipher-vault-poster * {
+  box-sizing: border-box;
+}
+
+/* Engraved perimeter gold rule (>= 0.25 mm print stroke) */
+.cv-frame {
+  position: absolute;
+  inset: 8mm;
+  border: 0.3mm solid rgba(201, 164, 92, 0.34);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.cv-frame-inner {
+  position: absolute;
+  inset: 1.8mm;
+  border: 0.26mm solid rgba(201, 164, 92, 0.18);
+}
+
+.cv-inner {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  padding: var(--cv-margin);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* 1. Top Logos on small ivory tiles, left and right */
+.cv-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.cv-logo-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.2mm 4.2mm;
+  background: var(--cv-ivory);
+  border: 0.3mm solid var(--cv-gold);
+}
+
+.cv-logo-kgrcet {
+  display: block;
+  height: 11.2mm;
+  width: auto;
+  object-fit: contain;
+}
+
+.cv-logo-cseh {
+  display: block;
+  height: 10.4mm;
+  width: auto;
+  object-fit: contain;
+}
+
+/* 2. Engraved Bank Vault Seal (~150 mm) */
+.cv-seal-wrap {
+  margin-top: 5mm;
+  width: 150mm;
+  height: 150mm;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cv-seal-svg {
+  width: 150mm;
+  height: 150mm;
+  display: block;
+}
+
+.cv-binary-text {
+  font-family: var(--cv-font-body);
+  font-weight: 600;
+  font-size: 3.15px;
+  letter-spacing: 0.42px;
+  fill: var(--cv-gold);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 3–6. Core Typography Block */
+.cv-identity {
+  margin-top: 7.5mm;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 3. DEVCON 2027 in one line, wide letter spacing */
+.cv-title {
+  margin: 0;
+  font-family: var(--cv-font-title);
+  font-weight: 700;
+  font-size: 60pt;
+  line-height: 1.04;
+  letter-spacing: 0.16em;
+  text-indent: 0.16em;
+  color: var(--cv-gold);
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
+/* 4. National-Level Hackathon */
+.cv-subtitle {
+  margin: 4mm 0 0;
+  font-family: var(--cv-font-body);
+  font-weight: 500;
+  font-size: 16pt;
+  line-height: 1.2;
+  letter-spacing: 0.2em;
+  text-indent: 0.2em;
+  text-transform: uppercase;
+  color: var(--cv-ivory);
+}
+
+/* 5. ₹2,00,000 Prize Pool — second most prominent text */
+.cv-prize {
+  margin: 8mm 0 0;
+  font-family: var(--cv-font-prize);
+  font-weight: 600;
+  font-size: 51pt;
+  line-height: 1.04;
+  letter-spacing: 0.02em;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--cv-ivory);
+  white-space: nowrap;
+}
+
+.cv-prize-rupee {
+  font-family: var(--cv-font-rupee);
+  font-weight: 500;
+  font-size: 0.78em;
+  margin-right: 0.04em;
+  position: relative;
+  top: -0.02em;
+}
+
+/* 6. 11–13 March 2027 · KGRCET, Hyderabad */
+.cv-date-venue {
+  margin: 6.5mm 0 0;
+  padding: 2.8mm 10mm;
+  border-top: 0.28mm solid var(--cv-gold-soft);
+  border-bottom: 0.28mm solid var(--cv-gold-soft);
+  font-family: var(--cv-font-body);
+  font-weight: 600;
+  font-size: 16pt;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  color: var(--cv-ivory);
+  white-space: nowrap;
+}
+
+.cv-gold-dot {
+  color: var(--cv-gold);
+  margin: 0 2.5mm;
+}
+
+/* 7. QR Code (>= 55mm) on ivory tile + registration copy beside it */
+.cv-action {
+  margin-top: auto;
+  margin-bottom: 10mm;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11mm;
+}
+
+.cv-qr-tile {
+  width: 58mm;
+  height: 58mm;
+  padding: 3.5mm;
+  background: var(--cv-ivory);
+  border: 0.32mm solid var(--cv-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cv-qr-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.cv-action-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 2.6mm;
+}
+
+.cv-cta-title {
+  margin: 0;
+  font-family: var(--cv-font-prize);
+  font-weight: 700;
+  font-size: 27pt;
+  line-height: 1.05;
+  letter-spacing: 0.015em;
+  color: var(--cv-gold);
+}
+
+.cv-cta-fee {
+  margin: 0;
+  font-family: var(--cv-font-body);
+  font-weight: 600;
+  font-size: 18pt;
+  line-height: 1.15;
+  color: var(--cv-ivory);
+}
+
+.cv-cta-fee-rupee {
+  font-family: var(--cv-font-rupee);
+  font-weight: 600;
+}
+
+.cv-cta-url {
+  margin: 0.8mm 0 0;
+  font-family: var(--cv-font-body);
+  font-weight: 500;
+  font-size: 15pt;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  color: var(--cv-ivory-muted);
+}
+
+/* 8. Footer — every line >= 14.5pt on A3 */
+.cv-footer {
+  width: 100%;
+  padding-top: 5mm;
+  border-top: 0.28mm solid var(--cv-gold-soft);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2mm;
+  flex-shrink: 0;
+}
+
+.cv-footer-tracks {
+  margin: 0;
+  font-family: var(--cv-font-body);
+  font-weight: 600;
+  font-size: 14.5pt;
+  line-height: 1.25;
+  color: var(--cv-ivory);
+  white-space: nowrap;
+}
+
+.cv-footer-org {
+  margin: 0;
+  font-family: var(--cv-font-body);
+  font-weight: 500;
+  font-size: 14.5pt;
+  line-height: 1.25;
+  color: var(--cv-ivory-muted);
+  white-space: nowrap;
+}
+
+.cv-footer-meta {
+  margin: 0;
+  font-family: var(--cv-font-body);
+  font-weight: 400;
+  font-size: 14.5pt;
+  line-height: 1.25;
+  color: var(--cv-gold);
+}

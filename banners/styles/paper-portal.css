@@ -1,0 +1,306 @@
+/* ==========================================================================
+   DEVCON 2027 — Paper Portal Poster (Native A3 Portrait: 297mm × 420mm)
+   Museum exhibition poster made of layered paper.
+   Colours: Paper White (#FAF7F0), Cream (#F1EADC), Ink (#1F1B2E), Gold (#B68A3E).
+   Type: Playfair Display (DEVCON, prize), Cormorant Garamond italic (phrase),
+         Manrope (details & labels).
+   Rules: no card boxes, no schedule, no text over doorway, no text < 11pt.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=Manrope:wght@400;500;600;700&family=Noto+Sans:wght@500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap');
+
+.paper-portal-poster {
+  --pp-paper: #FAF7F0;
+  --pp-cream: #F1EADC;
+  --pp-ink: #1F1B2E;
+  --pp-ink-soft: rgba(31, 27, 46, 0.78);
+  --pp-gold: #B68A3E;
+  --pp-gold-deep: #8C6422;
+  --pp-hairline: rgba(182, 138, 62, 0.56);
+  --pp-margin: 16mm;
+
+  --pp-font-display: 'Playfair Display', Georgia, serif;
+  --pp-font-italic: 'Cormorant Garamond', Georgia, serif;
+  --pp-font-sans: 'Manrope', system-ui, sans-serif;
+  --pp-font-rupee: 'Noto Sans', 'Manrope', sans-serif;
+
+  position: relative;
+  width: 297mm;
+  height: 420mm;
+  overflow: hidden;
+  isolation: isolate;
+  transform-origin: top left;
+  transform: scale(var(--poster-scale, 1));
+  background: var(--pp-paper);
+  color: var(--pp-ink);
+  font-family: var(--pp-font-sans);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.paper-portal-poster * {
+  box-sizing: border-box;
+}
+
+/* Top 48%: full-bleed layered cut-paper arches SVG */
+.pp-arches-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 297mm;
+  height: 204mm;
+  display: block;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.pp-arch-phrase {
+  font-family: var(--pp-font-italic);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 11.2pt;
+  letter-spacing: 0.14em;
+}
+
+/* Foreground centred column inside 16 mm margins */
+.pp-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  padding: var(--pp-margin);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* 1. Logos top left and right in original colours on paper white */
+.pp-logos {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pp-logo-kgrcet {
+  height: 13mm;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.pp-logo-cseh {
+  height: 12mm;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+/* Reserved height for arches (baseline at y = 196 mm minus 16 mm padding minus 13 mm logos = 167 mm) */
+.pp-arch-stage {
+  height: 175mm;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+/* 3. DEVCON very large in ink, 2027 in gold below */
+.pp-hero-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pp-devcon {
+  margin: 0;
+  font-family: var(--pp-font-display);
+  font-size: 104pt;
+  font-weight: 700;
+  line-height: 0.94;
+  letter-spacing: 0.04em;
+  color: var(--pp-ink);
+  text-transform: uppercase;
+}
+
+.pp-year {
+  margin: 2.5mm 0 0;
+  font-family: var(--pp-font-display);
+  font-size: 32pt;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.34em;
+  padding-left: 0.34em;
+  color: var(--pp-gold);
+}
+
+/* 4. Format subtitle */
+.pp-format {
+  margin: 6.5mm 0 0;
+  font-family: var(--pp-font-sans);
+  font-size: 11.8pt;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--pp-ink);
+}
+
+/* 5. ₹2,00,000 Prize Pool — second most prominent */
+.pp-prize {
+  margin: 6mm 0 0;
+  font-family: var(--pp-font-display);
+  font-size: 42pt;
+  font-weight: 600;
+  line-height: 1.08;
+  color: var(--pp-ink);
+}
+
+.pp-rupee {
+  font-family: var(--pp-font-rupee);
+  font-weight: 600;
+  font-size: 0.88em;
+  color: var(--pp-gold-deep);
+  margin-right: 0.04em;
+}
+
+.pp-prize-sub {
+  font-weight: 500;
+  color: var(--pp-gold-deep);
+}
+
+/* 6. Dates | Venue | ₹549 split by gold hairlines */
+.pp-info-row {
+  margin-top: 7mm;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.05fr 1.25fr 0.72fr;
+  border-top: 0.4mm solid var(--pp-hairline);
+  border-bottom: 0.4mm solid var(--pp-hairline);
+  padding: 5mm 0;
+}
+
+.pp-info-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2mm;
+  padding: 0 5mm;
+}
+
+.pp-info-cell + .pp-info-cell {
+  border-left: 0.4mm solid var(--pp-hairline);
+}
+
+.pp-info-main {
+  font-family: var(--pp-font-display);
+  font-size: 18pt;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--pp-ink);
+}
+
+.pp-info-rupee {
+  font-family: var(--pp-font-rupee);
+  font-weight: 600;
+  font-size: 0.9em;
+  margin-right: 0.04em;
+}
+
+.pp-info-sub {
+  font-family: var(--pp-font-sans);
+  font-size: 11pt;
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--pp-ink-soft);
+}
+
+/* 7. Five tracks in two centred lines */
+.pp-tracks {
+  margin: 6.5mm 0 0;
+  font-family: var(--pp-font-sans);
+  font-size: 12pt;
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--pp-ink);
+}
+
+.pp-dot {
+  margin: 0 3mm;
+  color: var(--pp-gold);
+  font-weight: 700;
+}
+
+/* 8. QR (>= 45 mm) in ink + Scan to register + website + contact */
+.pp-action-row {
+  margin-top: auto;
+  padding-top: 5mm;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10mm;
+}
+
+.pp-qr-wrap {
+  width: 47mm;
+  height: 47mm;
+  flex-shrink: 0;
+}
+
+.pp-qr-svg {
+  width: 47mm;
+  height: 47mm;
+  display: block;
+}
+
+.pp-action-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 2mm;
+}
+
+.pp-scan-title {
+  margin: 0;
+  font-family: var(--pp-font-display);
+  font-size: 22pt;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--pp-ink);
+}
+
+.pp-url {
+  margin: 0;
+  font-family: var(--pp-font-sans);
+  font-size: 13.5pt;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--pp-gold-deep);
+}
+
+.pp-contact {
+  margin: 1mm 0 0;
+  font-family: var(--pp-font-sans);
+  font-size: 11pt;
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--pp-ink);
+}
+
+.pp-contact strong {
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--pp-gold-deep);
+}
+
+/* 9. Organisers and collaborators, small */
+.pp-footer {
+  margin-top: 5.5mm;
+  width: 100%;
+  font-family: var(--pp-font-sans);
+  font-size: 11pt;
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--pp-ink-soft);
+}

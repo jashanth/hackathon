@@ -46,6 +46,7 @@ import {
 import './styles.css'
 import Registration from './Registration'
 import Admin from './Admin'
+import BannersStudio from '../banners/BannersStudio'
 import Cosmos from './world/Cosmos'
 import { Decode, Reveal, useSurfaceEffects } from './world/fx'
 import { lite } from './world/perf'
@@ -164,7 +165,6 @@ function useActiveSection(enabled: boolean) {
   return active
 }
 
-/** Instrument readouts around the viewport edge. Every value shown here is live and real. */
 function Hud({ active }: { active: string }) {
   const timeLeft = useCountdown()
   const { scrollYProgress } = useScroll()
@@ -342,7 +342,8 @@ function App() {
   const isAdmin = pathname === '/admin' || pathname === '/admin/login' || pathname.startsWith('/admin/')
   const isInvitePreview = pathname === '/invitation-preview' || pathname === '/invite-preview' || pathname === '/invitation-email-preview' || pathname === '/invitation-email-preview.html'
   const isEmailPreview = pathname === '/email-preview' || pathname === '/email-preview.html'
-  const isSubpage = isRegistration || isAdmin || isInvitePreview || isEmailPreview
+  const isBanners = pathname === '/banners' || pathname.startsWith('/banners/')
+  const isSubpage = isRegistration || isAdmin || isInvitePreview || isEmailPreview || isBanners
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [realm, setRealm] = useState<'void' | 'world'>(isSubpage ? 'world' : 'void')
@@ -567,6 +568,8 @@ function App() {
         <Admin />
       ) : isRegistration ? (
         <Registration />
+      ) : isBanners ? (
+        <BannersStudio theme={theme} onToggleTheme={toggleTheme} />
       ) : isInvitePreview ? (
         <div style={{ width: '100%', minHeight: '100vh', paddingTop: 'var(--header-height)', display: 'flex', flexDirection: 'column' }}>
           <iframe

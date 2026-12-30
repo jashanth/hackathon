@@ -1,0 +1,850 @@
+/* ==========================================================================
+   DEVCON 2027 — Banners & Posters Studio + Print Styles
+   Inherits exact design tokens and typography from src/styles.css and
+   certificates/certificate.html.
+   ========================================================================== */
+
+.banners-studio {
+  min-height: 100vh;
+  padding-top: var(--header-height);
+  display: flex;
+  flex-direction: column;
+  background: var(--void);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+/* Studio Toolbar (screen only) */
+.banners-toolbar {
+  position: sticky;
+  top: var(--header-height);
+  z-index: 30;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px 16px;
+  padding: 14px clamp(16px, 3vw, 32px);
+  background: var(--surface-solid);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.banners-control {
+  display: grid;
+  gap: 5px;
+  color: var(--ink-faint);
+  font: 500 10px/1 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.banners-control select,
+.banners-control input[type='text'] {
+  min-width: 150px;
+  height: 36px;
+  padding: 0 10px;
+  color: var(--ink);
+  background: var(--void);
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  font: 400 13px/1 var(--font-body);
+}
+
+.banners-control input[type='text']::placeholder {
+  color: var(--ink-faint);
+}
+
+.banners-control select:focus,
+.banners-control input[type='text']:focus {
+  outline: 1px solid var(--gold);
+  border-color: var(--gold);
+}
+
+.banners-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 12px;
+  color: var(--ink-soft);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  font: 500 11px/1 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  user-select: none;
+}
+
+.banners-check input {
+  accent-color: var(--gold);
+  margin: 0;
+  cursor: pointer;
+}
+
+.banners-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.banners-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 14px;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  font: 500 12px/1 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.banners-btn-secondary:hover {
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+.banners-btn-print {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 18px;
+  color: var(--btn-text);
+  background: var(--foil);
+  border: 0;
+  border-radius: 2px;
+  font: 600 13px/1 var(--font-body);
+  cursor: pointer;
+}
+
+:root[data-theme='light'] .banners-btn-print {
+  background: #2d1542;
+  color: #fdf8ec;
+}
+
+/* Info strip below toolbar */
+.banners-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+  padding: 8px clamp(16px, 3vw, 32px);
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-faint);
+  font: 400 11px/1.3 var(--font-mono);
+  letter-spacing: 0.04em;
+}
+
+/* Preview Stage */
+.banners-stage {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  overflow: auto;
+  padding: 32px 24px 56px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(220, 184, 114, 0.06), transparent 60%),
+    #111018;
+}
+
+:root[data-theme='light'] .banners-stage {
+  background: #e6dfd2;
+}
+
+/* Wrapper applying screen zoom without mutating print geometry */
+.banners-zoom-frame {
+  position: relative;
+  flex: 0 0 auto;
+  transform-origin: top center;
+}
+
+/* Sheet container: exact physical dimensions for trim + optional 3mm bleed */
+.banners-sheet {
+  --bleed: 0mm;
+  position: relative;
+  width: calc(var(--trim-w, 210mm) + (var(--bleed) * 2));
+  height: calc(var(--trim-h, 297mm) + (var(--bleed) * 2));
+  padding: var(--bleed);
+  overflow: hidden;
+  background: var(--poster-bg);
+  box-shadow: 0 28px 80px -24px rgba(0, 0, 0, 0.75);
+}
+
+.banners-sheet.has-bleed {
+  --bleed: 3mm;
+}
+
+:root[data-theme='light'] .banners-sheet {
+  box-shadow: 0 24px 64px -22px rgba(26, 17, 32, 0.24);
+}
+
+/* Screen-only trim/bleed crop guides */
+.bleed-guides {
+  position: absolute;
+  inset: 3mm;
+  border: 0.2mm dashed rgba(220, 184, 114, 0.55);
+  pointer-events: none;
+  z-index: 10;
+}
+
+:root[data-theme='light'] .bleed-guides {
+  border-color: rgba(90, 45, 132, 0.45);
+}
+
+.bleed-guides::before {
+  content: 'TRIM LINE · 3MM BLEED';
+  position: absolute;
+  top: -2.6mm;
+  left: 2mm;
+  font: 500 5.5pt var(--font-mono);
+  letter-spacing: 0.14em;
+  color: var(--gold);
+}
+
+/* Scale wrapper inside the sheet (keeps exact A4 vector proportions on A3/A5/Letter/Standee) */
+.banners-trim-box {
+  position: relative;
+  width: var(--trim-w, 210mm);
+  height: var(--trim-h, 297mm);
+  overflow: hidden;
+  background: var(--poster-bg);
+}
+
+/* ==========================================================================
+   DEVCON 2027 Editorial Poster (Base Grid: A4 Portrait 210mm x 297mm)
+   ========================================================================== */
+.devcon-poster {
+  --poster-bg: #08070d;
+  --poster-bg-end: #0e0b16;
+  --poster-surface: rgba(20, 16, 29, 0.65);
+  --poster-ink: #f5efe3;
+  --poster-ink-soft: #c5bdb0;
+  --poster-ink-faint: #92897d;
+  --poster-gold: #dcb872;
+  --poster-gold-bright: #f8e8c0;
+  --poster-gold-deep: #94702f;
+  --poster-line: rgba(220, 184, 114, 0.2);
+  --poster-line-strong: rgba(220, 184, 114, 0.46);
+  --poster-accent-bg: #dcb872;
+  --poster-accent-ink: #120d06;
+  --poster-plaque: #f8f3e8;
+  --poster-foil: linear-gradient(108deg, #a67c33 0%, #dcb872 30%, #f8e8c0 52%, #dcb872 74%, #94702f 100%);
+
+  position: relative;
+  width: 210mm;
+  height: 297mm;
+  transform-origin: top left;
+  transform: scale(var(--poster-scale, 1));
+  background:
+    radial-gradient(120mm 110mm at 88% 4%, rgba(76, 36, 108, 0.16), transparent 72%),
+    linear-gradient(180deg, var(--poster-bg) 0%, var(--poster-bg-end) 100%);
+  color: var(--poster-ink);
+  font-family: var(--font-body);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+:root[data-theme='light'] .devcon-poster {
+  --poster-bg: #f6f1e7;
+  --poster-bg-end: #efe8d8;
+  --poster-surface: rgba(255, 252, 245, 0.72);
+  --poster-ink: #1a1120;
+  --poster-ink-soft: #463c4d;
+  --poster-ink-faint: #665b6c;
+  --poster-gold: #805a10;
+  --poster-gold-bright: #5e400a;
+  --poster-gold-deep: #a97f2c;
+  --poster-line: rgba(74, 40, 96, 0.16);
+  --poster-line-strong: rgba(74, 40, 96, 0.34);
+  --poster-accent-bg: #2d1542;
+  --poster-accent-ink: #fdf8ec;
+  --poster-plaque: #fffdf8;
+  --poster-foil: linear-gradient(108deg, #3b1c55 0%, #5a2d84 34%, #805a10 72%, #5e400a 100%);
+
+  background:
+    radial-gradient(110mm 95mm at 88% 4%, rgba(90, 45, 132, 0.055), transparent 70%),
+    linear-gradient(180deg, var(--poster-bg) 0%, var(--poster-bg-end) 100%);
+}
+
+/* Also paint sheet backdrop with matching theme color for bleed extension */
+.banners-sheet {
+  --poster-bg: #08070d;
+}
+:root[data-theme='light'] .banners-sheet {
+  --poster-bg: #f6f1e7;
+}
+
+/* Quiet architectural border + minimal corner registration marks */
+.poster-frame {
+  position: absolute;
+  inset: 7mm;
+  border: 0.25mm solid var(--poster-line-strong);
+  pointer-events: none;
+}
+
+.poster-frame::after {
+  content: '';
+  position: absolute;
+  inset: 1.4mm;
+  border: 0.15mm solid var(--poster-line);
+}
+
+.poster-tick {
+  position: absolute;
+  width: 5mm;
+  height: 5mm;
+  border-color: var(--poster-gold);
+  border-style: solid;
+  border-width: 0;
+}
+
+.poster-tick.tl { top: -0.35mm; left: -0.35mm; border-top-width: 0.65mm; border-left-width: 0.65mm; }
+.poster-tick.tr { top: -0.35mm; right: -0.35mm; border-top-width: 0.65mm; border-right-width: 0.65mm; }
+.poster-tick.bl { bottom: -0.35mm; left: -0.35mm; border-bottom-width: 0.65mm; border-left-width: 0.65mm; }
+.poster-tick.br { bottom: -0.35mm; right: -0.35mm; border-bottom-width: 0.65mm; border-right-width: 0.65mm; }
+
+/* Inner Content Grid */
+.poster-inner {
+  position: absolute;
+  inset: 12mm 14mm 11.5mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 3.4mm;
+}
+
+/* 1. Institutional Masthead (Single KGRCET Logo + Department Typographic Block) */
+.poster-masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8mm;
+  padding-bottom: 3.6mm;
+  border-bottom: 0.25mm solid var(--poster-line-strong);
+}
+
+.poster-logo-plaque {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2mm 3.8mm;
+  background: var(--poster-plaque);
+  border: 0.25mm solid var(--poster-line-strong);
+}
+
+.poster-logo-plaque img {
+  display: block;
+  height: 12.5mm;
+  width: auto;
+  object-fit: contain;
+}
+
+.poster-masthead-meta {
+  display: grid;
+  justify-items: end;
+  gap: 1.4mm;
+  text-align: right;
+}
+
+.poster-meta-kicker {
+  font: 500 7.2pt/1 var(--font-mono);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--poster-gold);
+}
+
+.poster-meta-dept {
+  font: 500 7.6pt/1.35 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--poster-ink-soft);
+  max-width: 78mm;
+}
+
+/* 2. Hero Centerpiece */
+.poster-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 1mm 0 0.5mm;
+}
+
+.poster-eyebrow {
+  margin: 0 0 2.4mm;
+  font: 500 7.4pt/1.2 var(--font-mono);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--poster-gold);
+}
+
+.poster-wordmark-wrap {
+  position: relative;
+  padding: 0 2mm;
+}
+
+.poster-wordmark {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--font-display);
+  font-weight: 300;
+  line-height: 0.84;
+}
+
+.poster-wordmark-main {
+  font-size: 68pt;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--poster-ink);
+}
+
+.poster-wordmark-year {
+  margin-top: 0.8mm;
+  padding: 0 1.5mm 0.8mm;
+  font-size: 28pt;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  font-variant-numeric: lining-nums;
+  background: var(--poster-foil);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.poster-description {
+  margin: 3mm 0 3.2mm;
+  font: 400 11.6pt/1.3 var(--font-body);
+  letter-spacing: 0.04em;
+  color: var(--poster-ink-soft);
+}
+
+.poster-date-bar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.2mm 9mm;
+  background: var(--poster-accent-bg);
+  color: var(--poster-accent-ink);
+  border: 0.25mm solid var(--poster-accent-bg);
+}
+
+.poster-date-text {
+  font: 600 10.2pt/1 var(--font-mono);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.poster-venue {
+  margin: 2.4mm 0 0;
+  font: 400 8.6pt/1.4 var(--font-body);
+  color: var(--poster-ink-soft);
+}
+
+.poster-venue-label {
+  font: 600 7.6pt/1 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--poster-gold);
+  margin-right: 1mm;
+}
+
+/* 3. Joined Key Metrics Bar (exact match to website .metrics-row) */
+.poster-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: var(--poster-surface);
+  border: 0.25mm solid var(--poster-line-strong);
+}
+
+.poster-metric-cell {
+  padding: 3.6mm 4.6mm;
+  border-right: 0.25mm solid var(--poster-line);
+  text-align: left;
+}
+
+.poster-metric-cell:last-child {
+  border-right: 0;
+}
+
+.poster-metric-value {
+  font: 400 25pt/1 var(--font-display);
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--poster-gold-bright);
+  letter-spacing: 0.01em;
+}
+
+:root[data-theme='light'] .poster-metric-value {
+  color: var(--poster-ink);
+}
+
+.poster-metric-label {
+  margin-top: 1.8mm;
+  font: 600 7pt/1.2 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--poster-gold);
+}
+
+.poster-metric-detail {
+  margin-top: 0.8mm;
+  font: 400 7.8pt/1.35 var(--font-body);
+  color: var(--poster-ink-soft);
+}
+
+/* 4. Event Schedule (3 editorial columns with top accent hairline) */
+.poster-schedule-section {
+  display: flex;
+  flex-direction: column;
+  gap: 2.8mm;
+}
+
+.poster-section-head {
+  display: flex;
+  align-items: center;
+  gap: 4mm;
+}
+
+.poster-section-head h2 {
+  margin: 0;
+  font: 600 8pt/1 var(--font-mono);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--poster-gold);
+  white-space: nowrap;
+}
+
+.poster-section-rule {
+  flex: 1;
+  height: 0.22mm;
+  background: var(--poster-line-strong);
+}
+
+.poster-schedule-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3.6mm;
+}
+
+.poster-day-col {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 3.4mm 3.8mm 3.2mm;
+  background: var(--poster-surface);
+  border: 0.22mm solid var(--poster-line);
+  border-top: 0.5mm solid var(--poster-gold);
+}
+
+.poster-day-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7mm;
+}
+
+.poster-day-label {
+  font: 600 8pt/1 var(--font-mono);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--poster-gold);
+}
+
+.poster-day-date {
+  font: 400 7.8pt/1.2 var(--font-body);
+  color: var(--poster-ink-faint);
+}
+
+.poster-day-time {
+  margin-top: 2.2mm;
+  padding-bottom: 2mm;
+  border-bottom: 0.2mm solid var(--poster-line);
+  font: 600 9.4pt/1.2 var(--font-mono);
+  color: var(--poster-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.poster-day-list {
+  margin: 2.2mm 0 2.6mm;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 1.2mm;
+  font: 500 8.9pt/1.35 var(--font-body);
+  color: var(--poster-ink);
+}
+
+.poster-day-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 1.8mm;
+}
+
+.poster-day-list li::before {
+  content: '—';
+  color: var(--poster-gold);
+  font-size: 7.8pt;
+  flex: 0 0 auto;
+}
+
+.poster-day-food {
+  margin-top: auto;
+  padding-top: 2.2mm;
+  border-top: 0.2mm dashed var(--poster-line);
+  display: grid;
+  gap: 0.6mm;
+  font: 400 7.6pt/1.3 var(--font-body);
+  color: var(--poster-ink-soft);
+}
+
+.poster-food-tag {
+  font: 600 6.5pt/1 var(--font-mono);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--poster-gold);
+}
+
+/* 5. Lower Editorial Split: Organizational Hierarchy | Tracks Ledger */
+.poster-lower-grid {
+  display: grid;
+  grid-template-columns: 0.94fr 1.06fr;
+  gap: 7mm;
+  padding-top: 3.6mm;
+  border-top: 0.25mm solid var(--poster-line-strong);
+}
+
+.poster-info-col {
+  display: flex;
+  flex-direction: column;
+  gap: 2.8mm;
+  padding-right: 5.5mm;
+  border-right: 0.22mm solid var(--poster-line);
+}
+
+.poster-info-block h3 {
+  margin: 0 0 1mm;
+  font: 600 6.8pt/1 var(--font-mono);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--poster-gold);
+}
+
+.poster-info-block p {
+  margin: 0;
+  font: 400 8.5pt/1.4 var(--font-body);
+  color: var(--poster-ink-soft);
+}
+
+.poster-org-primary {
+  font-weight: 600;
+  color: var(--poster-ink) !important;
+  font-size: 8.9pt !important;
+}
+
+.poster-org-secondary {
+  font-weight: 500;
+  color: var(--poster-ink) !important;
+}
+
+.poster-info-divider {
+  height: 0.2mm;
+  background: var(--poster-line);
+  margin: 0.4mm 0;
+}
+
+.poster-eligibility-lead {
+  color: var(--poster-ink) !important;
+  font-weight: 500;
+  margin-bottom: 1mm !important;
+}
+
+.poster-eligibility-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.6mm;
+  font: 400 8.3pt/1.32 var(--font-body);
+  color: var(--poster-ink-soft);
+}
+
+.poster-eligibility-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 2mm;
+}
+
+.poster-eligibility-list li::before {
+  content: '·';
+  color: var(--poster-gold);
+  font-weight: 700;
+}
+
+/* Tracks Ledger (mirrors website's .tracks-grid) */
+.poster-tracks-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.poster-tracks-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: 2mm;
+  border-bottom: 0.3mm solid var(--poster-line-strong);
+}
+
+.poster-tracks-head h3 {
+  margin: 0;
+  font: 600 7.2pt/1 var(--font-mono);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--poster-gold);
+}
+
+.poster-tracks-count {
+  font: 400 7.8pt/1 var(--font-mono);
+  color: var(--poster-ink-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.poster-tracks-ledger {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.poster-track-row {
+  display: flex;
+  align-items: baseline;
+  gap: 3.6mm;
+  padding: 2.7mm 0;
+  border-bottom: 0.2mm solid var(--poster-line);
+}
+
+.poster-track-row:last-child {
+  border-bottom: 0;
+}
+
+.poster-track-num {
+  font: 500 8pt/1 var(--font-mono);
+  color: var(--poster-gold);
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  flex: 0 0 auto;
+}
+
+.poster-track-title {
+  font: 400 13.2pt/1.15 var(--font-display);
+  font-variant-numeric: lining-nums;
+  color: var(--poster-ink);
+  letter-spacing: 0.005em;
+}
+
+/* 6. Registration & Contact Footer */
+.poster-footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8mm;
+  padding-top: 3.4mm;
+  border-top: 0.3mm solid var(--poster-line-strong);
+}
+
+.poster-footer-block {
+  display: grid;
+  gap: 1.2mm;
+}
+
+.poster-footer-block.is-right {
+  justify-items: end;
+  text-align: right;
+}
+
+.poster-footer-label {
+  font: 600 6.8pt/1 var(--font-mono);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--poster-gold);
+}
+
+.poster-footer-url {
+  font: 600 11.4pt/1.1 var(--font-mono);
+  color: var(--poster-ink);
+  letter-spacing: 0.01em;
+}
+
+.poster-footer-contact {
+  font: 500 9.6pt/1.1 var(--font-mono);
+  color: var(--poster-ink-soft);
+}
+
+.poster-footer-line {
+  display: block;
+  width: 56mm;
+  height: 0.25mm;
+  margin-top: 3.2mm;
+  background: var(--poster-line-strong);
+}
+
+/* ==========================================================================
+   Print & PDF Export Optimization
+   ========================================================================== */
+@media print {
+  html[data-route='banners'],
+  html[data-route='banners'] body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: none !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html[data-route='banners'] .cosmos-canvas,
+  html[data-route='banners'] .grid-overlay,
+  html[data-route='banners'] .grain-overlay,
+  html[data-route='banners'] .site-header,
+  html[data-route='banners'] .hud,
+  html[data-route='banners'] .banners-toolbar,
+  html[data-route='banners'] .banners-meta-bar,
+  html[data-route='banners'] .bleed-guides {
+    display: none !important;
+  }
+
+  html[data-route='banners'] .site-shell,
+  html[data-route='banners'] .banners-studio,
+  html[data-route='banners'] .banners-stage {
+    min-height: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: block !important;
+    overflow: visible !important;
+    background: none !important;
+  }
+
+  html[data-route='banners'] .banners-zoom-frame {
+    transform: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  html[data-route='banners'] .banners-sheet {
+    box-shadow: none !important;
+    margin: 0 !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
