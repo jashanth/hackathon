@@ -109,6 +109,11 @@
   border-color: var(--gold);
 }
 
+.banners-btn-secondary:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
 .banners-btn-print {
   display: inline-flex;
   align-items: center;

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
-import { Printer, Moon, Sun } from 'lucide-react'
+import { Download, Printer, Moon, Sun } from 'lucide-react'
+import { toPng } from 'html-to-image'
 import { bannerTemplates, certificateTemplates, printDimensions } from './index'
 import type { CertificateFields, CertificateType } from './templates/DevconCertificate'
 import './styles/banners.css'
@@ -63,7 +64,9 @@ export default function BannersStudio({ theme, onToggleTheme }: BannersStudioPro
     serial: params.get('serial') ?? '',
   })
   const [zoom, setZoom] = useState(0.55)
+  const [isExportingPng, setIsExportingPng] = useState(false)
   const stageRef = useRef<HTMLDivElement>(null)
+  const sheetRef = useRef<HTMLDivElement>(null)
 
   const activeTemplate = useMemo(
     () => bannerTemplates.find((entry) => entry.id === designId) ?? bannerTemplates[0],
@@ -175,6 +178,51 @@ export default function BannersStudio({ theme, onToggleTheme }: BannersStudioPro
   const scaledWidthPx = pageWidthMm * MM_TO_PX * zoom
   const PosterComponent = activeTemplate.Component
   const CertComponent = activeCertTemplate.Component
+
+  const handleDownloadPng = async () => {
+    const node = sheetRef.current
+    if (!node || isExportingPng) return
+
+    setIsExportingPng(true)
+    try {
+      await document.fonts.ready
+
+      const exportWidth = Math.round(pageWidthMm * MM_TO_PX)
+      const exportHeight = Math.round(pageHeightMm * MM_TO_PX)
+      const bg = getComputedStyle(node).backgroundColor || undefined
+
+      const options = {
+        cacheBust: true,
+        pixelRatio: 3,
+        width: exportWidth,
+        height: exportHeight,
+        backgroundColor: bg,
+        style: {
+          boxShadow: 'none',
+          margin: '0',
+        },
+      }
+
+      let dataUrl: string
+      try {
+        dataUrl = await toPng(node, options)
+      } catch {
+        // Fallback without external font embedding if a remote font request is blocked
+        dataUrl = await toPng(node, { ...options, skipFonts: true })
+      }
+
+      const filename = isCertificates
+        ? `${activeCertTemplate.id}-${certFields.certType}.png`
+        : `${activeTemplate.id}-${activeSize.id}.png`
+
+      const link = document.createElement('a')
+      link.download = filename
+      link.href = dataUrl
+      link.click()
+    } finally {
+      setIsExportingPng(false)
+    }
+  }
 
   return (
     <div className="banners-studio">
@@ -332,14 +380,27 @@ export default function BannersStudio({ theme, onToggleTheme }: BannersStudioPro
           )}
 
           {(isPosters || isCertificates) && (
-            <button
-              type="button"
-              className="banners-btn-print"
-              onClick={() => window.print()}
-            >
-              <Printer size={15} />
-              <span>Print / Save PDF</span>
-            </button>
+            <>
+              <button
+                type="button"
+                className="banners-btn-secondary"
+                onClick={handleDownloadPng}
+                disabled={isExportingPng}
+                title="Download high-resolution PNG"
+              >
+                <Download size={14} />
+                <span>{isExportingPng ? 'Exporting PNG...' : 'Download PNG'}</span>
+              </button>
+
+              <button
+                type="button"
+                className="banners-btn-print"
+                onClick={() => window.print()}
+              >
+                <Printer size={15} />
+                <span>Print / Save PDF</span>
+              </button>
+            </>
           )}
         </div>
       </div>
@@ -391,6 +452,7 @@ export default function BannersStudio({ theme, onToggleTheme }: BannersStudioPro
               }}
             >
               <div
+                ref={sheetRef}
                 className={`banners-sheet${isPosters && withBleed ? ' has-bleed' : ''}`}
                 style={sheetStyle}
               >

@@ -13,6 +13,7 @@ import { SignatureSaturnPoster } from './templates/SignatureSaturnPoster'
 import { PaperPortalPoster } from './templates/PaperPortalPoster'
 import { RootAccessPoster } from './templates/RootAccessPoster'
 import { DeclassifiedPoster } from './templates/DeclassifiedPoster'
+import { NewYear2027Poster } from './templates/NewYear2027Poster'
 import { DevconCertificateDark, DevconCertificateLight } from './templates/DevconCertificate'
 import type { CertificateFields } from './templates/DevconCertificate'
 
@@ -252,6 +253,18 @@ export const bannerTemplates: BannerTemplateEntry[] = [
     baseWidthMm: 297,
     baseHeightMm: 420,
     Component: DeclassifiedPoster,
+  },
+  {
+    id: 'new-year-2027',
+    label: 'Happy New Year 2027 — Minimal Tech Wishes',
+    direction: 'Clean White · Technical Linework',
+    description: 'Minimal white New Year 2027 wishes poster with KGRCET & CSEH Club logos, subtle PCB traces, and student tagline',
+    defaultSizeId: 'a4-portrait',
+    themeMode: 'light',
+    bleedBg: '#FFFFFF',
+    baseWidthMm: 297,
+    baseHeightMm: 420,
+    Component: NewYear2027Poster,
   },
 ]
 
