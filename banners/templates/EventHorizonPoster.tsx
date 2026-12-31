@@ -84,13 +84,18 @@ export function EventHorizonPoster({ data = devconPosterData, contact = '' }: Ev
             <span className="horizon-wordmark-con">CON</span>
           </h1>
           <div className="horizon-year">{data.eventYear}</div>
-          <p className="horizon-description">{data.description}</p>
+          {data.description && (
+            <p className="horizon-description">{data.description}</p>
+          )}
 
           <div className="horizon-date-pill">{data.datesHighlight}</div>
-          <p className="horizon-venue">
-            <strong>Venue:</strong> {data.venue}
-          </p>
         </section>
+
+        <p className="horizon-venue">
+          <strong>Venue</strong>
+          <span className="horizon-venue-sep" aria-hidden="true">·</span>
+          <span>{data.venue}</span>
+        </p>
 
         {/* 3. Framed 3-Column Metrics Bar */}
         <section className="horizon-metrics-frame" aria-label="Key Event Parameters">

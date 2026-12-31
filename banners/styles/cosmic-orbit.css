@@ -238,6 +238,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  margin-top: 3mm;
   gap: 1.8mm;
 }
 
@@ -254,18 +255,25 @@
 }
 
 .cosmic-venue {
-  margin: 0;
-  font: 400 8.2pt/1.3 var(--font-body);
+  margin: 0 auto;
+  max-width: 164mm;
+  text-align: center;
+  font: 400 8.2pt/1.4 var(--font-body);
   color: var(--co-ink-soft);
   letter-spacing: 0.02em;
 }
 
 .cosmic-venue strong {
   font: 600 7.2pt/1 var(--font-mono);
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--co-gold);
-  margin-right: 1.2mm;
+}
+
+.cosmic-venue-sep {
+  margin: 0 1.8mm;
+  color: var(--co-gold);
+  opacity: 0.75;
 }
 
 /* 3. Key Telemetry Strip (sleek hairline bar) */

@@ -141,7 +141,9 @@ export function StarAtlasPoster({ data = devconPosterData, contact = '' }: StarA
             <span className="sa-title-main">{data.eventName}</span>
             <span className="sa-title-year">{data.eventYear}</span>
           </h1>
-          <p className="sa-description">{data.description}</p>
+          {data.description && (
+            <p className="sa-description">{data.description}</p>
+          )}
         </section>
 
         {/* 3. Dates and full venue */}

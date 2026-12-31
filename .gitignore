@@ -10,7 +10,7 @@ build/
 *.local
 
 # SQLite Database & Data
-data/
+/data/
 *.sqlite
 *.sqlite-shm
 *.sqlite-wal

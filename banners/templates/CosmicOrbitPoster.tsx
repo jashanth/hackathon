@@ -251,16 +251,21 @@ export function CosmicOrbitPoster({ data = devconPosterData, contact = '' }: Cos
               <span className="cosmic-title-main">{data.eventName}</span>
               <span className="cosmic-title-year">{data.eventYear}</span>
             </h1>
-            <p className="cosmic-description">{data.description}</p>
+            {data.description && (
+              <p className="cosmic-description">{data.description}</p>
+            )}
 
             <div className="cosmic-date-venue">
               <div className="cosmic-date-strip">{data.datesHighlight}</div>
-              <p className="cosmic-venue">
-                <strong>Venue:</strong> {data.venue}
-              </p>
             </div>
           </div>
         </section>
+
+        <p className="cosmic-venue">
+          <strong>Venue</strong>
+          <span className="cosmic-venue-sep" aria-hidden="true">·</span>
+          <span>{data.venue}</span>
+        </p>
 
         {/* 3. Key Telemetry Strip */}
         <section className="cosmic-telemetry" aria-label="Key Event Parameters">

@@ -51,16 +51,20 @@ export function DevconPoster({ data = devconPosterData, contact = '' }: DevconPo
             </h1>
           </div>
 
-          <p className="poster-description">{data.description}</p>
+          {data.description && (
+            <p className="poster-description">{data.description}</p>
+          )}
 
           <div className="poster-date-bar">
             <span className="poster-date-text">{data.datesHighlight}</span>
           </div>
-
-          <p className="poster-venue">
-            <span className="poster-venue-label">Venue:</span> {data.venue}
-          </p>
         </section>
+
+        <p className="poster-venue">
+          <span className="poster-venue-label">Venue</span>
+          <span className="poster-venue-sep" aria-hidden="true">·</span>
+          <span>{data.venue}</span>
+        </p>
 
         {/* Joined Key Parameters Bar (mirrors site's .metrics-row) */}
         <section className="poster-metrics" aria-label="Key Event Parameters">

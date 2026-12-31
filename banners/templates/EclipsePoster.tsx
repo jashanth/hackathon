@@ -221,7 +221,9 @@ export function EclipsePoster({ data = devconPosterData, contact = '' }: Eclipse
           </h1>
 
           {/* 3. Subtitle, dates, venue */}
-          <p className="ec-subtitle">{data.description}</p>
+          {data.description && (
+            <p className="ec-subtitle">{data.description}</p>
+          )}
           <p className="ec-dates">{data.datesHighlight}</p>
           <p className="ec-venue">
             <strong>Venue:</strong> {data.venue}

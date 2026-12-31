@@ -169,6 +169,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  margin-top: 3.2mm;
   padding: 2mm 7.5mm;
   border: 0.35mm solid var(--eh-purple);
   border-radius: 999px;
@@ -180,17 +181,23 @@
 }
 
 .horizon-venue {
-  margin: 2.8mm 0 0;
-  font: 400 8.4pt/1.35 var(--font-body);
+  margin: 0 auto;
+  max-width: 164mm;
+  text-align: center;
+  font: 400 8.4pt/1.4 var(--font-body);
   color: var(--eh-ink-soft);
 }
 
 .horizon-venue strong {
   font: 600 7.4pt/1 var(--font-mono);
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--eh-purple);
-  margin-right: 1mm;
+}
+
+.horizon-venue-sep {
+  margin: 0 1.8mm;
+  color: var(--eh-gold);
 }
 
 /* 3. Framed 3-Column Metrics Row */
