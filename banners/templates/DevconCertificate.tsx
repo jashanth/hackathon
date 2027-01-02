@@ -1,31 +1,20 @@
-import kgrcetLogo from '../assets/kgrcet-logo.png'
-import csehLogo from '../assets/cseh-club-logo.png'
+import {
+  CertificateLogoStrip,
+  DEFAULT_CERT_FIELDS,
+  resolveCertFields,
+} from './certificateShared'
+import type {
+  CertificateFields,
+  CertificateType,
+  CertificateVariant,
+} from './certificateShared'
 import '../styles/certificate.css'
 
-export type CertificateVariant = 'dark' | 'light'
-export type CertificateType = 'participation' | 'merit'
-
-export interface CertificateFields {
-  certType: CertificateType
-  name: string
-  team: string
-  college: string
-  rank: string
-  serial: string
-}
+export type { CertificateFields, CertificateType, CertificateVariant }
 
 export interface DevconCertificateProps {
   variant: CertificateVariant
   fields?: CertificateFields
-}
-
-const DEFAULT_FIELDS: CertificateFields = {
-  certType: 'participation',
-  name: '',
-  team: '',
-  college: '',
-  rank: '',
-  serial: '',
 }
 
 const SCALLOP_PATH =
@@ -40,17 +29,17 @@ const CORNER_PATH = 'M2 30 V8 A6 6 0 0 1 8 2 H30 M6 30 V10 A4 4 0 0 1 10 6 H30'
  */
 export function DevconCertificate({
   variant,
-  fields = DEFAULT_FIELDS,
+  fields = DEFAULT_CERT_FIELDS,
 }: DevconCertificateProps) {
-  const isMerit = fields.certType === 'merit'
+  const {
+    isMerit,
+    displayName,
+    displayTeam,
+    displayCollege,
+    displayRank,
+    displaySerial,
+  } = resolveCertFields(fields)
   const isLight = variant === 'light'
-
-  const displayName = fields.name.trim() || 'Participant Name'
-  const displayTeam = fields.team.trim() || 'Team Name'
-  const displayCollege = fields.college.trim() || 'College Name'
-  const displayRank = fields.rank.trim() || 'Winner'
-  const displaySerial =
-    fields.serial.trim() || `KGRH27-${isMerit ? 'M' : 'P'}-0001`
 
   const ringGradId = `cert-${variant}-ring`
   const foilGradId = `cert-${variant}-foil`
@@ -149,16 +138,11 @@ export function DevconCertificate({
 
       <div className="cert-content">
         <header className="cert-masthead">
-          <div className="cert-plate left">
-            <img src={kgrcetLogo} alt="KG Reddy College of Engineering & Technology" />
-          </div>
+          <CertificateLogoStrip surface={isLight ? 'plain' : 'plaque'} />
           <div className="cert-event">
             <span className="cert-eyebrow">KGRCET&apos;S</span>
             <span className="cert-name">DEVCON 2027</span>
             <span className="cert-meta">NATIONAL LEVEL HACKATHON</span>
-          </div>
-          <div className="cert-plate right">
-            <img src={csehLogo} alt="Cybersecurity & Ethical Hacking Club" />
           </div>
         </header>
 
@@ -203,8 +187,9 @@ export function DevconCertificate({
           )}
           <b>DEVCON 2027</b>, a national level hackathon on{' '}
           <b>Autonomous AI, Cybersecurity &amp; Breakthrough Systems</b>, held on{' '}
-          <b>12–13 March 2027</b> at KG Reddy College of Engineering &amp; Technology,
-          Hyderabad, organised by the Cybersecurity &amp; Ethical Hacking Club
+          <b>11–13 March 2027</b> at KG Reddy College of Engineering &amp; Technology,
+          Hyderabad, organised by the Cybersecurity &amp; Ethical Hacking Club in
+          collaboration with Blockchain Club &amp; CSI Student Chapter
           {isMerit
             ? ', in recognition of outstanding innovation and technical excellence.'
             : '.'}
@@ -258,7 +243,7 @@ export function DevconCertificate({
               fill={sealTextFill}
             >
               <textPath href={`#${sealArcId}`} startOffset="0" textLength="236">
-                KGRCET · DEVCON 2027 · Each Day Timings 09:00 AM - 07:00 PM · CSEH ·
+                KGRCET · DEVCON 2027 · 11–13 MARCH 2027 · CSEH ·
               </textPath>
             </text>
             <text

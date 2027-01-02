@@ -15,6 +15,12 @@ import { RootAccessPoster } from './templates/RootAccessPoster'
 import { DeclassifiedPoster } from './templates/DeclassifiedPoster'
 import { NewYear2027Poster } from './templates/NewYear2027Poster'
 import { DevconCertificateDark, DevconCertificateLight } from './templates/DevconCertificate'
+import {
+  CertIvoryImperial,
+  CertObsidianCosmos,
+  CertRoyalEmerald,
+  CertTechBlueprint,
+} from './templates/CertificateVariations'
 import type { CertificateFields } from './templates/DevconCertificate'
 
 export interface PrintDimension {
@@ -286,10 +292,50 @@ export const certificateTemplates: CertificateTemplateEntry[] = [
     id: 'devcon-cert-light',
     label: 'DEVCON Certificate — Light',
     direction: 'A4 Landscape · Ivory, Plum & Gold',
-    description: 'Light-edition Participation & Merit certificate matching the site palette with editable fields and sponsor slots',
+    description: 'Light-edition Participation & Merit certificate with all 4 logos, editable fields, and sponsor slots',
     widthMm: 297,
     heightMm: 210,
     bleedBg: '#f6f1e7',
     Component: DevconCertificateLight,
+  },
+  {
+    id: 'devcon-cert-obsidian',
+    label: 'DEVCON Certificate — Obsidian Cosmos',
+    direction: 'A4 Landscape · Celestial Black & Gold',
+    description: 'Obsidian & gold foil certificate matching the DEVCON 2027 cosmos site with orbital arcs and all 4 logos',
+    widthMm: 297,
+    heightMm: 210,
+    bleedBg: '#07060a',
+    Component: CertObsidianCosmos,
+  },
+  {
+    id: 'devcon-cert-emerald',
+    label: 'DEVCON Certificate — Sovereign Emerald',
+    direction: 'A4 Landscape · Deep Emerald & Ivory Charter',
+    description: 'Deep emerald border framing an ivory charter with antique gold rules, seal, and all 4 logos',
+    widthMm: 297,
+    heightMm: 210,
+    bleedBg: '#0b2e26',
+    Component: CertRoyalEmerald,
+  },
+  {
+    id: 'devcon-cert-imperial',
+    label: 'DEVCON Certificate — Ivory Imperial',
+    direction: 'A4 Landscape · Asymmetric Royal Plum Ribbon',
+    description: 'Editorial left-ribbon certificate in royal plum, cream, and gold with vertical seal and all 4 logos',
+    widthMm: 297,
+    heightMm: 210,
+    bleedBg: '#fcfaf4',
+    Component: CertIvoryImperial,
+  },
+  {
+    id: 'devcon-cert-blueprint',
+    label: 'DEVCON Certificate — Tech Blueprint',
+    direction: 'A4 Landscape · Minimal White & Cobalt',
+    description: 'Clean white engineering blueprint certificate with PCB corner traces, monospace telemetry, and all 4 logos',
+    widthMm: 297,
+    heightMm: 210,
+    bleedBg: '#ffffff',
+    Component: CertTechBlueprint,
   },
 ]

@@ -159,49 +159,98 @@
 }
 
 .cert-masthead {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 8mm;
+  gap: 3mm;
   width: 100%;
 }
 
-.cert-plate {
+/* Shared 4-Logo Institutional & Club Bar (used across all certificate templates) */
+.cert-logo-strip {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 19mm;
-  max-width: 72mm;
-  padding: 2.4mm 4mm;
-  background: var(--cert-ivory);
-  border: 0.3mm solid var(--cert-plate-border);
-  box-shadow: 0 0 0 1.2mm var(--cert-plate-ring);
+  gap: 4mm;
+  width: 100%;
 }
 
-.cert-plate img {
+.cert-logo-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 15.5mm;
+  padding: 2mm 3.8mm;
+  border-radius: 1.4mm;
+}
+
+.cert-logo-strip.is-plaque .cert-logo-item {
+  background: #fbf7ee;
+  border: 0.28mm solid rgba(236, 207, 142, 0.72);
+  box-shadow: 0 0 0 0.9mm rgba(236, 207, 142, 0.14);
+}
+
+.cert-logo-strip.is-plain .cert-logo-item {
+  background: rgba(255, 255, 255, 0.92);
+  border: 0.28mm solid rgba(128, 90, 16, 0.28);
+}
+
+.cert-logo-item img {
   display: block;
-  max-height: 14.2mm;
-  max-width: 100%;
+  max-height: 11.5mm;
+  max-width: 48mm;
   width: auto;
   height: auto;
+  object-fit: contain;
 }
 
-.cert-plate.left { justify-self: start; }
-.cert-plate.right { justify-self: end; }
+.cert-club-badge {
+  gap: 2.2mm;
+  padding-inline: 3.6mm;
+}
+
+.cert-club-emblem {
+  width: 10mm;
+  height: 10mm;
+  flex-shrink: 0;
+}
+
+.cert-club-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  line-height: 1.1;
+}
+
+.cert-club-copy strong {
+  font: 700 8.8pt/1.05 var(--cert-font-body, 'Instrument Sans', system-ui, sans-serif);
+  letter-spacing: 0.02em;
+  color: #1a1120;
+}
+
+.cert-club-copy span {
+  font: 500 6.2pt/1.2 var(--cert-font-mono, ui-monospace, monospace);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #5b4d68;
+}
 
 .cert-event {
-  display: grid;
-  gap: 1.4mm;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3mm;
 }
 
 .cert-eyebrow {
   color: var(--cert-gold);
-  font: 500 8.4pt var(--cert-font-mono);
-  letter-spacing: 0.32em;
+  font: 500 8pt var(--cert-font-mono);
+  letter-spacing: 0.28em;
 }
 
 .cert-name {
-  font: 500 15pt/1 var(--cert-font-display);
+  font: 600 14pt/1 var(--cert-font-display);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--cert-ink);
@@ -209,14 +258,14 @@
 
 .cert-meta {
   color: var(--cert-ink-soft);
-  font: 400 7.4pt var(--cert-font-mono);
-  letter-spacing: 0.2em;
+  font: 400 7.2pt var(--cert-font-mono);
+  letter-spacing: 0.18em;
 }
 
 .cert-title {
-  margin: 7mm 0 0;
+  margin: 4.5mm 0 0;
   width: 100%;
-  font: 300 48pt/0.95 var(--cert-font-display);
+  font: 300 44pt/0.95 var(--cert-font-display);
   letter-spacing: 0.01em;
   color: var(--cert-ink);
 }
