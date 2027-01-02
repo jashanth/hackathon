@@ -182,7 +182,7 @@ test('renderInvitationEmail generates personal letter bypassing promotions tab',
 
   // Challenge Domains & Event Overview structured inside the HTML theme
   assert.match(email.html, /✦ EVENT OVERVIEW/i)
-  assert.match(email.html, /March 12–13, 2027 \(Each Day from 9:00 AM to 7:00 PM\)/)
+  assert.match(email.html, /March 11–13, 2027 \(3 Days · Days 1–2: 9:00 AM–6:00 PM, Day 3: 9:00 AM–4:00 PM\)/)
   assert.match(email.html, /KGRCET Campus, Moinabad, Hyderabad/)
   assert.match(email.html, /2–5 Students/)
   assert.match(email.html, /₹2,00,000 \(Provisional\)/)

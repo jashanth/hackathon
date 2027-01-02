@@ -1,11 +1,11 @@
 # DEVCON 2027
-Official website, registration portal, and organizer console for **DEVCON 2027** — a 36-hour national-level hackathon organized by the Department of Computer Science & Engineering and the Cybersecurity & Ethical Hacking Club (CSEH) at KG Reddy College of Engineering & Technology (KGRCET), Hyderabad.
+Official website, registration portal, and organizer console for **DEVCON 2027** — a 3-day national-level hackathon organized by the Department of Computer Science & Engineering and the Cybersecurity & Ethical Hacking Club (CSEH) at KG Reddy College of Engineering & Technology (KGRCET), Hyderabad.
 
 Built with a raw `node:http` backend, Node's built-in `node:sqlite` (`DatabaseSync`), and a React/Vite frontend.
 
 ## Event Overview
 - **Event Name**: DEVCON 2027
-- **Dates**: March 12–13, 2027 (36 Hours, starting 10:00 AM IST)
+- **Dates**: March 11–13, 2027 (3 Days · Days 1–2: 9:00 AM–6:00 PM, Day 3: 9:00 AM–4:00 PM)
 - **Venue**: KG Reddy College of Engineering & Technology (KGRCET), Moinabad, Hyderabad
 - **Contact**: `cseh@kgrcet.edu.in`
 

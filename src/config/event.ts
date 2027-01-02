@@ -1,7 +1,7 @@
-// Provisional clock time only; organizers must confirm before publishing as official.
-const commencementTime = '10:00:00+05:30'
-const startDate = `2027-03-12T${commencementTime}`
-const endDate = new Date(Date.parse(startDate) + 36 * 60 * 60 * 1000).toISOString()
+// Provisional commencement time; organizers confirm final schedule details.
+const commencementTime = '09:00:00+05:30'
+const startDate = `2027-03-11T${commencementTime}`
+const endDate = '2027-03-13T16:00:00+05:30'
 const formatEventDay = (date: string) => new Date(date).toLocaleDateString('en-GB', {
   day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata',
 })
@@ -18,17 +18,17 @@ export const event = {
   organizerShort: 'CSEH Club',
   location: 'Hyderabad, Telangana, India',
   venue: 'KG Reddy College of Engineering & Technology, Beside Moinabad Police Station, Chilkur Village, Moinabad Mandal, Ranga Reddy District, Hyderabad, Telangana - 501504',
-  duration: 'Each Day from 9:00 AM to 7:00 PM',
-  durationSubtitle: 'Non-Stop Collaborative Build',
+  duration: 'Days 1–2: 9:00 AM – 6:00 PM · Day 3: 9:00 AM – 4:00 PM',
+  durationSubtitle: '3-Day National Hackathon',
   theme: 'Autonomous AI, Cybersecurity & Breakthrough Systems',
   startDate,
   endDate,
   startTimeConfirmed: false,
   registrationDeadline: 'To be announced',
-  dateDisplay: 'MARCH 12-13, 2027',
+  dateDisplay: 'MARCH 11–13, 2027',
   registrationUrl: '/register',
   registrationStatus: 'Team drafts open; official submissions are not yet open',
-  participantTarget: '300+ Elite Builders',
+  participantTarget: '700+ Student Builders',
   teamSizeLimit: 'To be announced by the organizers',
   prizePool: 'INR 2,00,000',
   prizePoolStatus: 'Provisional prize pool',
@@ -46,7 +46,7 @@ export const navigation = [
 
 export const keyStats = [
   { value: '2,00,000', unit: 'INR', label: 'Provisional Prize Pool', desc: 'Final award details to be announced' },
-  { value: '2', unit: 'DAYS', label: 'Each Day from 9:00 AM to 7:00 PM', desc: 'A focused, live build window' },
+  { value: '3', unit: 'DAYS', label: 'Days 1–2 till 6 PM · Day 3 till 4 PM', desc: '3-day on-campus event' },
   { value: '700+', unit: 'BUILDERS', label: 'National Participants', desc: 'A national student community' },
   { value: '5', unit: 'TRACKS', label: 'Challenge Fields', desc: 'Core problem domains' },
 ]
@@ -166,18 +166,40 @@ export const timelineMilestones: TimelineMilestone[] = [
     description: 'The final date to register your team.',
   },
   {
-    id: 'grand-start',
-    date: formatEventDay(event.startDate),
-    title: 'The Grand Start',
+    id: 'day-1-orientation',
+    date: '11 March 2027 · 9:00 AM – 6:00 PM',
+    title: 'Day 01 — Orientation & Phase 1',
     accent: 'violet',
-    description: 'Reporting, registration verification, challenge release, and the beginning of the hackathon.',
+    description: 'Opening kickoff, build sprint, and Phase 1 evaluation (Lunch & Evening Snacks provided).',
+    details: [
+      'Orientation & Induction',
+      'Build Sprint Kickoff',
+      'Phase 1 Evaluation',
+    ],
   },
   {
-    id: 'grand-finale',
-    date: formatEventDay(event.endDate),
-    title: 'Grand Finale',
+    id: 'day-2-finale',
+    date: '12 March 2027 · 9:00 AM – 6:00 PM',
+    title: 'Day 02 — Phase 2 & Final Evaluation',
     accent: 'violet',
-    description: 'Final submissions, judging, and prize distribution.',
+    description: 'Core build sprint, final jury evaluation, and technical wrap-up (Lunch & Refreshments provided).',
+    details: [
+      'Phase 2 Evaluation',
+      'Final Evaluation & Code Freeze',
+      'Technical Sprint Concludes',
+    ],
+  },
+  {
+    id: 'day-3-awards',
+    date: '13 March 2027 · 9:00 AM – 4:00 PM',
+    title: 'Day 03 — Awards & Celebrations',
+    accent: 'coral',
+    description: 'Non-technical closing day celebrating builders with fun activities and official recognition.',
+    details: [
+      'Fun Activities & Networking',
+      'Awards & Recognition Ceremony',
+      'Valedictory & Closing Celebration',
+    ],
   },
 ]
 
@@ -191,14 +213,14 @@ export interface EventInfoItem {
 export const eventInfoDetails: EventInfoItem[] = [
   {
     title: 'Event Duration',
-    value: 'Each Day from 9:00 AM to 7:00 PM',
-    detail: 'Non-stop collaborative build marathon from Day 1 kick-off through Day 2 final submission.',
+    value: 'Days 1–2: 9 AM – 6 PM · Day 3: 9 AM – 4 PM',
+    detail: 'All coding and evaluations conclude on Day 2 (6:00 PM). Day 3 (till 4:00 PM) is dedicated to awards & fun activities.',
     icon: 'clock',
   },
   {
     title: 'Event Dates',
     value: event.dateDisplay,
-    detail: 'Two dedicated sprint days with on-campus facilities, mentorship checkpoints, and live evaluations.',
+    detail: 'Three dedicated days with on-campus sprint sessions, evaluations, and closing awards ceremony.',
     icon: 'calendar',
   },
   {
@@ -222,7 +244,7 @@ export const eventInfoDetails: EventInfoItem[] = [
   {
     title: 'Event Close',
     value: formatEventDay(event.endDate),
-    detail: 'Final submissions, judging, and prize distribution conclude the hackathon.',
+    detail: 'Awards & recognition ceremony, fun activities, and valedictory celebration conclude DEVCON 2027 at 4:00 PM.',
     icon: 'award',
   },
 ]

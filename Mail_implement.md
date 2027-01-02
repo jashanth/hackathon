@@ -148,7 +148,7 @@ Each team member receives an individual personalized email containing:
 - **Status Confirmation**: Prominent green badge confirming verified status.
 - **Registration Data**: Registration ID (`REG-XXXX`), Team Name, and Total Amount Paid.
 - **Full Team Roster**: Lists the leader and all team members.
-- **Event Logistics**: Dates (March 12–13, 2027), Duration , Theme, Venue address, and Queries contact email (`cseh@kgrcet.edu.in`).
+- **Event Logistics**: Dates (March 11–13, 2027), Duration (3 Days · Days 1–2: 9:00 AM–6:00 PM, Day 3: 9:00 AM–4:00 PM), Theme, Venue address, and Queries contact email (`cseh@kgrcet.edu.in`).
 - **Check-in Instructions**: Reminders to bring College ID cards, Registration ID, and build essentials (laptops, chargers).
 - **Plain-Text Alternative**: Generated in parallel for email clients with HTML disabled.
 

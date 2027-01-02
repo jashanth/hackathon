@@ -112,7 +112,7 @@ On behalf of the Department of Computer Science and Engineering at KG Reddy Coll
 We are bringing together 700+ student developers and innovators from across the country to solve real-world industry problems. We would greatly appreciate your support in sharing this opportunity with your students.
 
 Event Overview:
-• Dates: March 12–13, 2027 
+• Dates: March 11–13, 2027 (3 Days · Days 1–2: 9:00 AM–6:00 PM, Day 3: 9:00 AM–4:00 PM) 
 • Venue: KGRCET Campus, Moinabad, Hyderabad
 • Team Size: 2–5 Students
 • Prize Pool: ₹2,00,000 (Provisional)
@@ -137,7 +137,7 @@ If you'd rather not hear from us, reply STOP and we won't write again.`
 const DEFAULT_EXTERNAL_INVITATION_BODY = `KG Reddy College of Engineering & Technology (KGRCET), Hyderabad, is pleased to invite your institution to participate in **DEVCON 2027**, a  national-level hackathon organized by our Cybersecurity & Ethical Hacking Club (CSEH Club), in association with the Blockchain Club and CSI Student Chapter. We welcome students from your institution to be part of this event and showcase their innovation, technical skills, and problem-solving abilities. We are bringing together 700+ student developers and innovators from across the country to solve real-world industry problems. We would greatly appreciate your support in sharing this opportunity with your students.
 
 Event Overview:
-• Dates: March 12–13, 2027 (Each Day from 9:00 AM to 7:00 PM)
+• Dates: March 11–13, 2027 (3 Days · Days 1–2: 9:00 AM–6:00 PM, Day 3: 9:00 AM–4:00 PM)
 • Venue: KGRCET Campus, Moinabad, Hyderabad
 • Team Size: 2–5 Students
 • Prize Pool: ₹2,00,000 (Provisional)
@@ -166,7 +166,7 @@ Your presence would be a great honour and would add immense value to this event 
 We are bringing together 700+ student developers and innovators from across the country to solve real-world industry problems. We would greatly appreciate your support in sharing this opportunity with your students.
 
 Event Overview:
-• Dates: March 12–13, 2027 (Each Day from 9:00 AM to 7:00 PM)
+• Dates: March 11–13, 2027 (3 Days · Days 1–2: 9:00 AM–6:00 PM, Day 3: 9:00 AM–4:00 PM)
 • Venue: KGRCET Campus, Moinabad, Hyderabad
 • Team Size: 2–5 Students
 • Prize Pool: ₹2,00,000 (Provisional)
@@ -2628,7 +2628,7 @@ function Dashboard({ session, onSignOut, onUnauthorized }: { session: Session; o
               Formatted as a personal 1-to-1 letter: Title Case recipient name, zero marketing table structures, and a single official portal link.
             </div>
             <div style={{ marginTop: '4px', fontSize: '11.5px', color: 'var(--ink-soft)' }}>
-              Subject: <strong>DEVCON 2027</strong> · Dates: <strong>Mar 12–13, 2027</strong> · Scale: <strong>700+ student innovators</strong>
+              Subject: <strong>DEVCON 2027</strong> · Dates: <strong>Mar 11–13, 2027</strong> · Scale: <strong>700+ student innovators</strong>
             </div>
           </div>
 

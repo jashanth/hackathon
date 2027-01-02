@@ -682,7 +682,7 @@ function App() {
               icon={<Sparkles size={12} />}
               tone="gold"
               pill="WHY DEVCON 2027"
-              title={<>Build something real in <span>Each Day from 9:00 AM to 7:00 PM.</span></>}
+              title={<>Build something real across <span>3 Unforgettable Days.</span></>}
             >
               Work with your team, solve a challenge, and turn your ideas into a working project. Explore different areas of technology, and build amazing projects with students from across the country.
             </SectionHeader>
@@ -744,8 +744,8 @@ function App() {
                   <div className="crucible-ring-middle" />
                   <div className="crucible-ring-inner" />
                   <div className="crucible-center">
-                    <b>Each Day from 9:00 AM to 7:00 PM</b>
-                    <span>SPRINT</span>
+                    <b>3 DAYS</b>
+                    <span>MAR 11–13</span>
                   </div>
                 </div>
 
@@ -829,7 +829,7 @@ function App() {
               title={<>Event <span>Timeline</span></>}
               centered
             >
-              The official schedule for DEVCON 2027, KGRCET’s national hackathon across Day 1 and Day 2.
+              The official 3-day schedule for DEVCON 2027 — technical sprint &amp; evaluations on Days 1–2, awards &amp; celebrations on Day 3.
             </SectionHeader>
 
             <Timeline />
