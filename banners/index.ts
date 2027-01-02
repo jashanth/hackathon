@@ -14,6 +14,12 @@ import { PaperPortalPoster } from './templates/PaperPortalPoster'
 import { RootAccessPoster } from './templates/RootAccessPoster'
 import { DeclassifiedPoster } from './templates/DeclassifiedPoster'
 import { NewYear2027Poster } from './templates/NewYear2027Poster'
+import {
+  SocialBuilderPassPoster,
+  SocialPrizeDropPoster,
+  SocialShipItCoverPoster,
+  SocialTracksArenaPoster,
+} from './templates/SocialPosters'
 import { DevconCertificateDark, DevconCertificateLight } from './templates/DevconCertificate'
 import {
   CertIvoryImperial,
@@ -90,6 +96,20 @@ export const printDimensions: PrintDimension[] = [
     widthMm: 215.9,
     heightMm: 279.4,
     note: 'Centered proportional fit on Letter stock',
+  },
+  {
+    id: 'ig-portrait',
+    label: 'Social Portrait 4:5 (216 × 270 mm)',
+    widthMm: 216,
+    heightMm: 270,
+    note: 'Instagram / LinkedIn 4:5 vertical feed export',
+  },
+  {
+    id: 'ig-square',
+    label: 'Social Square 1:1 (240 × 240 mm)',
+    widthMm: 240,
+    heightMm: 240,
+    note: 'Instagram / WhatsApp / X 1:1 square post export',
   },
 ]
 
@@ -271,6 +291,54 @@ export const bannerTemplates: BannerTemplateEntry[] = [
     baseWidthMm: 297,
     baseHeightMm: 420,
     Component: NewYear2027Poster,
+  },
+  {
+    id: 'social-prize-drop',
+    label: 'Social — ₹2L Prize Drop (4:5)',
+    direction: 'Social Feed · Brutalist Black & Coral',
+    description: 'Attention-grabbing 4:5 social media poster spotlighting the ₹2,00,000 prize pool, ₹549 entry, and QR',
+    defaultSizeId: 'ig-portrait',
+    themeMode: 'dark',
+    bleedBg: '#0a0a0d',
+    baseWidthMm: 216,
+    baseHeightMm: 270,
+    Component: SocialPrizeDropPoster,
+  },
+  {
+    id: 'social-builder-pass',
+    label: 'Social — Builder Access Pass (4:5)',
+    direction: 'Social Feed · Electric Cobalt Ticket',
+    description: 'Shareable boarding-pass ticket design ("700+ Builders. Are You In?") with dates, venue, and scannable QR',
+    defaultSizeId: 'ig-portrait',
+    themeMode: 'dark',
+    bleedBg: '#0b35e8',
+    baseWidthMm: 216,
+    baseHeightMm: 270,
+    Component: SocialBuilderPassPoster,
+  },
+  {
+    id: 'social-tracks-arena',
+    label: 'Social — Pick Your Arena (4:5)',
+    direction: 'Social Feed · Charcoal & Acid Lime',
+    description: 'High-contrast 5-track spotlight poster inviting students to pick their hackathon arena and register',
+    defaultSizeId: 'ig-portrait',
+    themeMode: 'dark',
+    bleedBg: '#101216',
+    baseWidthMm: 216,
+    baseHeightMm: 270,
+    Component: SocialTracksArenaPoster,
+  },
+  {
+    id: 'social-ship-it',
+    label: 'Social — Stop Scrolling, Ship It (4:5)',
+    direction: 'Social Feed · Cream & Crimson Cover',
+    description: 'Bright editorial magazine cover style social poster built to pop in dark-mode feeds',
+    defaultSizeId: 'ig-portrait',
+    themeMode: 'light',
+    bleedBg: '#faf6ee',
+    baseWidthMm: 216,
+    baseHeightMm: 270,
+    Component: SocialShipItCoverPoster,
   },
 ]
 
